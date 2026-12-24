@@ -2408,6 +2408,8 @@ function createEngine(): GlassEngine | null {
     v: GlassView
     m: GlassLens
     host: Element
+    /** The dialog or page it lies on: glass on top of a page does not melt into glass of the page it covers. */
+    floor: Element | null
     /** Screen px per canvas px, and the lens centre on screen (the canvas's own (cx, cy)). */
     g: number
     sx: number
@@ -2423,6 +2425,8 @@ function createEngine(): GlassEngine | null {
     rest: number
     du: number
   }
+  /** What lies on top of a page. Not every dialog says aria-modal: shadcn's only has the role. */
+  const FLOOR = '[aria-modal=true], dialog, [role=dialog], [role=alertdialog]'
   const NEAR = 4
   const NEAR_NAMES = Array.from({ length: NEAR }, (_, i) =>
     ['uNear', 'uNearShape', 'uNearTint', 'uNearLine', 'uNearLook', 'uNearShade', 'uNearMirror', 'uNearGlow', 'uNearLight'].map((name) => `${name}[${i}]`),
@@ -2452,6 +2456,7 @@ function createEngine(): GlassEngine | null {
       v,
       m,
       host,
+      floor: host.closest(FLOOR),
       g,
       sx: m.screenX,
       sy: m.screenY,
@@ -2521,7 +2526,7 @@ function createEngine(): GlassEngine | null {
     for (const a of pool) {
       const found: { b: Melt; gap: number; k: number; join: number }[] = []
       for (const b of pool) {
-        if (b === a || a.host.contains(b.host) || b.host.contains(a.host)) continue
+        if (b === a || a.floor !== b.floor || a.host.contains(b.host) || b.host.contains(a.host)) continue
         const soft = cohesionSoftness(Math.min(a.rest, b.rest))
         if (soft <= 0) continue
         const gap = Math.max(Math.abs(b.x - a.x) - a.hx - b.hx, Math.abs(b.y - a.y) - a.hy - b.hy)

@@ -650,8 +650,8 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       engine.wake()
     })
     mo.observe(root, { attributes: true, attributeFilter: ['aria-orientation', 'data-orientation', 'data-glass-tone'] })
-    const io = new IntersectionObserver(([entry]) => {
-      view.visible = entry.isIntersecting
+    const io = new IntersectionObserver((all) => {
+      view.visible = all[all.length - 1].isIntersecting
     })
     io.observe(root)
     const ro = new ResizeObserver(() => {
