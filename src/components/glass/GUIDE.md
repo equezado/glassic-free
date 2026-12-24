@@ -24,6 +24,7 @@ import { GlassApp } from '@/components/glass/glass-app'
 4. About 8 pieces of glass on screen at once. Never one per list row.
 5. One `solid` button per screen: the main action.
 6. Big plain headings, full-width fields of colour, generous space. No grid of bordered cards, no gradients, no shadows of your own.
+7. A page or panel of your own that opens on top of another needs `role="dialog"`, and `aria-modal="true"` if it blocks what is under it. Without the role, its buttons melt into the buttons it covers.
 
 ## Components
 
