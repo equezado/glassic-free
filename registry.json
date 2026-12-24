@@ -1,0 +1,931 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "glassy",
+  "homepage": "https://www.ericquezado.com/glassy/",
+  "items": [
+    {
+      "name": "glassy",
+      "type": "registry:block",
+      "title": "Everything",
+      "description": "All eight components, the sign-in screen and the guides.",
+      "docs": "Wrap the page in <GlassApp> (components/glass/glass-app.tsx). Read components/glass/GUIDE.md before you change anything, then components/sign-in/GUIDE.md.",
+      "categories": [
+        "screens"
+      ],
+      "dependencies": [
+        "@fontsource-variable/hanken-grotesk@^5.3.1",
+        "@hugeicons/core-free-icons@4.4.0",
+        "@hugeicons/react@^1.1.10",
+        "@ui-sdk/react@0.1.0-beta.13"
+      ],
+      "files": [
+        {
+          "path": "src/components/glass/controls/Switch.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/controls/Switch.tsx"
+        },
+        {
+          "path": "src/components/glass/controls/glass/draw.ts",
+          "type": "registry:component",
+          "target": "@components/glass/controls/glass/draw.ts"
+        },
+        {
+          "path": "src/components/glass/controls/glass/physics.ts",
+          "type": "registry:component",
+          "target": "@components/glass/controls/glass/physics.ts"
+        },
+        {
+          "path": "src/components/glass/controls/glass/runtime.ts",
+          "type": "registry:component",
+          "target": "@components/glass/controls/glass/runtime.ts"
+        },
+        {
+          "path": "src/components/glass/controls/glass/tokens.ts",
+          "type": "registry:component",
+          "target": "@components/glass/controls/glass/tokens.ts"
+        },
+        {
+          "path": "src/components/glass/controls/glass/useGlassCanvas.ts",
+          "type": "registry:component",
+          "target": "@components/glass/controls/glass/useGlassCanvas.ts"
+        },
+        {
+          "path": "src/components/glass/controls/shared.ts",
+          "type": "registry:component",
+          "target": "@components/glass/controls/shared.ts"
+        },
+        {
+          "path": "src/components/glass/dom-snapshot.ts",
+          "type": "registry:component",
+          "target": "@components/glass/dom-snapshot.ts"
+        },
+        {
+          "path": "src/components/glass/engine.ts",
+          "type": "registry:component",
+          "target": "@components/glass/engine.ts"
+        },
+        {
+          "path": "src/components/glass/glass-app.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-app.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-button.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-button.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-card.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-card.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-dialog.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-layer.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-layer.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-lens.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-lens.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-menu.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-popup.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-popup.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-tab-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-tab-bar.tsx"
+        },
+        {
+          "path": "src/components/glass/glass.css",
+          "type": "registry:file",
+          "target": "@components/glass/glass.css"
+        },
+        {
+          "path": "src/components/glass/snap.ts",
+          "type": "registry:component",
+          "target": "@components/glass/snap.ts"
+        },
+        {
+          "path": "src/components/glass/theme.ts",
+          "type": "registry:component",
+          "target": "@components/glass/theme.ts"
+        },
+        {
+          "path": "src/components/glass/themes.css",
+          "type": "registry:file",
+          "target": "@components/glass/themes.css"
+        },
+        {
+          "path": "src/components/glass/themes.ts",
+          "type": "registry:component",
+          "target": "@components/glass/themes.ts"
+        },
+        {
+          "path": "src/components/sign-in/icon.tsx",
+          "type": "registry:component",
+          "target": "@components/sign-in/icon.tsx"
+        },
+        {
+          "path": "src/components/sign-in/sign-in.css",
+          "type": "registry:file",
+          "target": "@components/sign-in/sign-in.css"
+        },
+        {
+          "path": "src/components/sign-in/sign-in.tsx",
+          "type": "registry:component",
+          "target": "@components/sign-in/sign-in.tsx"
+        },
+        {
+          "path": "src/components/sign-in/swell.tsx",
+          "type": "registry:component",
+          "target": "@components/sign-in/swell.tsx"
+        },
+        {
+          "path": "src/components/glass/GUIDE.md",
+          "type": "registry:file",
+          "target": "@components/glass/GUIDE.md"
+        },
+        {
+          "path": "src/components/glass/LICENSE",
+          "type": "registry:file",
+          "target": "@components/glass/LICENSE"
+        },
+        {
+          "path": "src/components/sign-in/GUIDE.md",
+          "type": "registry:file",
+          "target": "@components/sign-in/GUIDE.md"
+        },
+        {
+          "path": "public/glass-notices.txt",
+          "type": "registry:file",
+          "target": "~/public/glass-notices.txt"
+        }
+      ]
+    },
+    {
+      "name": "glass-app",
+      "type": "registry:ui",
+      "title": "Base",
+      "description": "The glass engine, the theme in light and dark, the font and the guide.",
+      "docs": "Wrap the page in <GlassApp> (components/glass/glass-app.tsx). Read components/glass/GUIDE.md before you change anything.",
+      "categories": [
+        "glass"
+      ],
+      "dependencies": [
+        "@fontsource-variable/hanken-grotesk@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "src/components/glass/dom-snapshot.ts",
+          "type": "registry:component",
+          "target": "@components/glass/dom-snapshot.ts"
+        },
+        {
+          "path": "src/components/glass/engine.ts",
+          "type": "registry:component",
+          "target": "@components/glass/engine.ts"
+        },
+        {
+          "path": "src/components/glass/glass-app.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-app.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-layer.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-layer.tsx"
+        },
+        {
+          "path": "src/components/glass/glass.css",
+          "type": "registry:file",
+          "target": "@components/glass/glass.css"
+        },
+        {
+          "path": "src/components/glass/snap.ts",
+          "type": "registry:component",
+          "target": "@components/glass/snap.ts"
+        },
+        {
+          "path": "src/components/glass/theme.ts",
+          "type": "registry:component",
+          "target": "@components/glass/theme.ts"
+        },
+        {
+          "path": "src/components/glass/themes.css",
+          "type": "registry:file",
+          "target": "@components/glass/themes.css"
+        },
+        {
+          "path": "src/components/glass/themes.ts",
+          "type": "registry:component",
+          "target": "@components/glass/themes.ts"
+        },
+        {
+          "path": "src/components/glass/GUIDE.md",
+          "type": "registry:file",
+          "target": "@components/glass/GUIDE.md"
+        },
+        {
+          "path": "src/components/glass/LICENSE",
+          "type": "registry:file",
+          "target": "@components/glass/LICENSE"
+        },
+        {
+          "path": "public/glass-notices.txt",
+          "type": "registry:file",
+          "target": "~/public/glass-notices.txt"
+        }
+      ]
+    },
+    {
+      "name": "glass-button",
+      "type": "registry:ui",
+      "title": "Glass button, button group and input",
+      "description": "Buttons, a group of buttons in one body of glass, and a text field.",
+      "docs": "Wrap the page in <GlassApp> (components/glass/glass-app.tsx). Read components/glass/GUIDE.md before you change anything.",
+      "categories": [
+        "glass"
+      ],
+      "dependencies": [
+        "@fontsource-variable/hanken-grotesk@^5.3.1",
+        "@ui-sdk/react@0.1.0-beta.13"
+      ],
+      "files": [
+        {
+          "path": "src/components/glass/dom-snapshot.ts",
+          "type": "registry:component",
+          "target": "@components/glass/dom-snapshot.ts"
+        },
+        {
+          "path": "src/components/glass/engine.ts",
+          "type": "registry:component",
+          "target": "@components/glass/engine.ts"
+        },
+        {
+          "path": "src/components/glass/glass-app.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-app.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-button.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-button.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-layer.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-layer.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-lens.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-lens.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-tab-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-tab-bar.tsx"
+        },
+        {
+          "path": "src/components/glass/glass.css",
+          "type": "registry:file",
+          "target": "@components/glass/glass.css"
+        },
+        {
+          "path": "src/components/glass/snap.ts",
+          "type": "registry:component",
+          "target": "@components/glass/snap.ts"
+        },
+        {
+          "path": "src/components/glass/theme.ts",
+          "type": "registry:component",
+          "target": "@components/glass/theme.ts"
+        },
+        {
+          "path": "src/components/glass/themes.css",
+          "type": "registry:file",
+          "target": "@components/glass/themes.css"
+        },
+        {
+          "path": "src/components/glass/themes.ts",
+          "type": "registry:component",
+          "target": "@components/glass/themes.ts"
+        },
+        {
+          "path": "src/components/glass/GUIDE.md",
+          "type": "registry:file",
+          "target": "@components/glass/GUIDE.md"
+        },
+        {
+          "path": "src/components/glass/LICENSE",
+          "type": "registry:file",
+          "target": "@components/glass/LICENSE"
+        },
+        {
+          "path": "public/glass-notices.txt",
+          "type": "registry:file",
+          "target": "~/public/glass-notices.txt"
+        }
+      ]
+    },
+    {
+      "name": "glass-tab-bar",
+      "type": "registry:ui",
+      "title": "Glass tab bar",
+      "description": "Navigation or a small choice, with a drop of glass that stretches as it travels.",
+      "docs": "Wrap the page in <GlassApp> (components/glass/glass-app.tsx). Read components/glass/GUIDE.md before you change anything.",
+      "categories": [
+        "glass"
+      ],
+      "dependencies": [
+        "@fontsource-variable/hanken-grotesk@^5.3.1",
+        "@ui-sdk/react@0.1.0-beta.13"
+      ],
+      "files": [
+        {
+          "path": "src/components/glass/dom-snapshot.ts",
+          "type": "registry:component",
+          "target": "@components/glass/dom-snapshot.ts"
+        },
+        {
+          "path": "src/components/glass/engine.ts",
+          "type": "registry:component",
+          "target": "@components/glass/engine.ts"
+        },
+        {
+          "path": "src/components/glass/glass-app.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-app.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-layer.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-layer.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-lens.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-lens.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-tab-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-tab-bar.tsx"
+        },
+        {
+          "path": "src/components/glass/glass.css",
+          "type": "registry:file",
+          "target": "@components/glass/glass.css"
+        },
+        {
+          "path": "src/components/glass/snap.ts",
+          "type": "registry:component",
+          "target": "@components/glass/snap.ts"
+        },
+        {
+          "path": "src/components/glass/theme.ts",
+          "type": "registry:component",
+          "target": "@components/glass/theme.ts"
+        },
+        {
+          "path": "src/components/glass/themes.css",
+          "type": "registry:file",
+          "target": "@components/glass/themes.css"
+        },
+        {
+          "path": "src/components/glass/themes.ts",
+          "type": "registry:component",
+          "target": "@components/glass/themes.ts"
+        },
+        {
+          "path": "src/components/glass/GUIDE.md",
+          "type": "registry:file",
+          "target": "@components/glass/GUIDE.md"
+        },
+        {
+          "path": "src/components/glass/LICENSE",
+          "type": "registry:file",
+          "target": "@components/glass/LICENSE"
+        },
+        {
+          "path": "public/glass-notices.txt",
+          "type": "registry:file",
+          "target": "~/public/glass-notices.txt"
+        }
+      ]
+    },
+    {
+      "name": "glass-card",
+      "type": "registry:ui",
+      "title": "Glass card",
+      "description": "A panel of frosted glass for a form over a picture.",
+      "docs": "Wrap the page in <GlassApp> (components/glass/glass-app.tsx). Read components/glass/GUIDE.md before you change anything.",
+      "categories": [
+        "glass"
+      ],
+      "dependencies": [
+        "@fontsource-variable/hanken-grotesk@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "src/components/glass/dom-snapshot.ts",
+          "type": "registry:component",
+          "target": "@components/glass/dom-snapshot.ts"
+        },
+        {
+          "path": "src/components/glass/engine.ts",
+          "type": "registry:component",
+          "target": "@components/glass/engine.ts"
+        },
+        {
+          "path": "src/components/glass/glass-app.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-app.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-card.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-card.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-layer.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-layer.tsx"
+        },
+        {
+          "path": "src/components/glass/glass.css",
+          "type": "registry:file",
+          "target": "@components/glass/glass.css"
+        },
+        {
+          "path": "src/components/glass/snap.ts",
+          "type": "registry:component",
+          "target": "@components/glass/snap.ts"
+        },
+        {
+          "path": "src/components/glass/theme.ts",
+          "type": "registry:component",
+          "target": "@components/glass/theme.ts"
+        },
+        {
+          "path": "src/components/glass/themes.css",
+          "type": "registry:file",
+          "target": "@components/glass/themes.css"
+        },
+        {
+          "path": "src/components/glass/themes.ts",
+          "type": "registry:component",
+          "target": "@components/glass/themes.ts"
+        },
+        {
+          "path": "src/components/glass/GUIDE.md",
+          "type": "registry:file",
+          "target": "@components/glass/GUIDE.md"
+        },
+        {
+          "path": "src/components/glass/LICENSE",
+          "type": "registry:file",
+          "target": "@components/glass/LICENSE"
+        },
+        {
+          "path": "public/glass-notices.txt",
+          "type": "registry:file",
+          "target": "~/public/glass-notices.txt"
+        }
+      ]
+    },
+    {
+      "name": "glass-menu",
+      "type": "registry:ui",
+      "title": "Glass menu",
+      "description": "A menu that melts out of its button and gathers back into it.",
+      "docs": "Wrap the page in <GlassApp> (components/glass/glass-app.tsx). Read components/glass/GUIDE.md before you change anything.",
+      "categories": [
+        "glass"
+      ],
+      "dependencies": [
+        "@fontsource-variable/hanken-grotesk@^5.3.1",
+        "@ui-sdk/react@0.1.0-beta.13"
+      ],
+      "files": [
+        {
+          "path": "src/components/glass/dom-snapshot.ts",
+          "type": "registry:component",
+          "target": "@components/glass/dom-snapshot.ts"
+        },
+        {
+          "path": "src/components/glass/engine.ts",
+          "type": "registry:component",
+          "target": "@components/glass/engine.ts"
+        },
+        {
+          "path": "src/components/glass/glass-app.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-app.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-card.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-card.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-layer.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-layer.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-menu.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-popup.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-popup.tsx"
+        },
+        {
+          "path": "src/components/glass/glass.css",
+          "type": "registry:file",
+          "target": "@components/glass/glass.css"
+        },
+        {
+          "path": "src/components/glass/snap.ts",
+          "type": "registry:component",
+          "target": "@components/glass/snap.ts"
+        },
+        {
+          "path": "src/components/glass/theme.ts",
+          "type": "registry:component",
+          "target": "@components/glass/theme.ts"
+        },
+        {
+          "path": "src/components/glass/themes.css",
+          "type": "registry:file",
+          "target": "@components/glass/themes.css"
+        },
+        {
+          "path": "src/components/glass/themes.ts",
+          "type": "registry:component",
+          "target": "@components/glass/themes.ts"
+        },
+        {
+          "path": "src/components/glass/GUIDE.md",
+          "type": "registry:file",
+          "target": "@components/glass/GUIDE.md"
+        },
+        {
+          "path": "src/components/glass/LICENSE",
+          "type": "registry:file",
+          "target": "@components/glass/LICENSE"
+        },
+        {
+          "path": "public/glass-notices.txt",
+          "type": "registry:file",
+          "target": "~/public/glass-notices.txt"
+        }
+      ]
+    },
+    {
+      "name": "glass-dialog",
+      "type": "registry:ui",
+      "title": "Glass dialog",
+      "description": "A dialog, or an alert that has to be answered.",
+      "docs": "Wrap the page in <GlassApp> (components/glass/glass-app.tsx). Read components/glass/GUIDE.md before you change anything.",
+      "categories": [
+        "glass"
+      ],
+      "dependencies": [
+        "@fontsource-variable/hanken-grotesk@^5.3.1",
+        "@ui-sdk/react@0.1.0-beta.13"
+      ],
+      "files": [
+        {
+          "path": "src/components/glass/dom-snapshot.ts",
+          "type": "registry:component",
+          "target": "@components/glass/dom-snapshot.ts"
+        },
+        {
+          "path": "src/components/glass/engine.ts",
+          "type": "registry:component",
+          "target": "@components/glass/engine.ts"
+        },
+        {
+          "path": "src/components/glass/glass-app.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-app.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-card.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-card.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-dialog.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-layer.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-layer.tsx"
+        },
+        {
+          "path": "src/components/glass/glass.css",
+          "type": "registry:file",
+          "target": "@components/glass/glass.css"
+        },
+        {
+          "path": "src/components/glass/snap.ts",
+          "type": "registry:component",
+          "target": "@components/glass/snap.ts"
+        },
+        {
+          "path": "src/components/glass/theme.ts",
+          "type": "registry:component",
+          "target": "@components/glass/theme.ts"
+        },
+        {
+          "path": "src/components/glass/themes.css",
+          "type": "registry:file",
+          "target": "@components/glass/themes.css"
+        },
+        {
+          "path": "src/components/glass/themes.ts",
+          "type": "registry:component",
+          "target": "@components/glass/themes.ts"
+        },
+        {
+          "path": "src/components/glass/GUIDE.md",
+          "type": "registry:file",
+          "target": "@components/glass/GUIDE.md"
+        },
+        {
+          "path": "src/components/glass/LICENSE",
+          "type": "registry:file",
+          "target": "@components/glass/LICENSE"
+        },
+        {
+          "path": "public/glass-notices.txt",
+          "type": "registry:file",
+          "target": "~/public/glass-notices.txt"
+        }
+      ]
+    },
+    {
+      "name": "glass-switch",
+      "type": "registry:ui",
+      "title": "Glass switch",
+      "description": "A switch whose knob turns to clear glass while it is pressed.",
+      "docs": "Wrap the page in <GlassApp> (components/glass/glass-app.tsx). Read components/glass/GUIDE.md before you change anything.",
+      "categories": [
+        "glass"
+      ],
+      "dependencies": [
+        "@fontsource-variable/hanken-grotesk@^5.3.1",
+        "@ui-sdk/react@0.1.0-beta.13"
+      ],
+      "files": [
+        {
+          "path": "src/components/glass/controls/Switch.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/controls/Switch.tsx"
+        },
+        {
+          "path": "src/components/glass/controls/glass/draw.ts",
+          "type": "registry:component",
+          "target": "@components/glass/controls/glass/draw.ts"
+        },
+        {
+          "path": "src/components/glass/controls/glass/physics.ts",
+          "type": "registry:component",
+          "target": "@components/glass/controls/glass/physics.ts"
+        },
+        {
+          "path": "src/components/glass/controls/glass/runtime.ts",
+          "type": "registry:component",
+          "target": "@components/glass/controls/glass/runtime.ts"
+        },
+        {
+          "path": "src/components/glass/controls/glass/tokens.ts",
+          "type": "registry:component",
+          "target": "@components/glass/controls/glass/tokens.ts"
+        },
+        {
+          "path": "src/components/glass/controls/glass/useGlassCanvas.ts",
+          "type": "registry:component",
+          "target": "@components/glass/controls/glass/useGlassCanvas.ts"
+        },
+        {
+          "path": "src/components/glass/controls/shared.ts",
+          "type": "registry:component",
+          "target": "@components/glass/controls/shared.ts"
+        },
+        {
+          "path": "src/components/glass/engine.ts",
+          "type": "registry:component",
+          "target": "@components/glass/engine.ts"
+        },
+        {
+          "path": "src/components/glass/glass-app.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-app.tsx"
+        },
+        {
+          "path": "src/components/glass/glass.css",
+          "type": "registry:file",
+          "target": "@components/glass/glass.css"
+        },
+        {
+          "path": "src/components/glass/snap.ts",
+          "type": "registry:component",
+          "target": "@components/glass/snap.ts"
+        },
+        {
+          "path": "src/components/glass/theme.ts",
+          "type": "registry:component",
+          "target": "@components/glass/theme.ts"
+        },
+        {
+          "path": "src/components/glass/themes.css",
+          "type": "registry:file",
+          "target": "@components/glass/themes.css"
+        },
+        {
+          "path": "src/components/glass/themes.ts",
+          "type": "registry:component",
+          "target": "@components/glass/themes.ts"
+        },
+        {
+          "path": "src/components/glass/GUIDE.md",
+          "type": "registry:file",
+          "target": "@components/glass/GUIDE.md"
+        },
+        {
+          "path": "src/components/glass/LICENSE",
+          "type": "registry:file",
+          "target": "@components/glass/LICENSE"
+        },
+        {
+          "path": "public/glass-notices.txt",
+          "type": "registry:file",
+          "target": "~/public/glass-notices.txt"
+        }
+      ]
+    },
+    {
+      "name": "sign-in",
+      "type": "registry:block",
+      "title": "Sign in",
+      "description": "Sign in or sign up with an emailed code, a passkey or another account.",
+      "docs": "Wrap the page in <GlassApp> (components/glass/glass-app.tsx). Read components/glass/GUIDE.md before you change anything, then components/sign-in/GUIDE.md.",
+      "categories": [
+        "screens"
+      ],
+      "dependencies": [
+        "@fontsource-variable/hanken-grotesk@^5.3.1",
+        "@hugeicons/core-free-icons@4.4.0",
+        "@hugeicons/react@^1.1.10",
+        "@ui-sdk/react@0.1.0-beta.13"
+      ],
+      "files": [
+        {
+          "path": "src/components/glass/dom-snapshot.ts",
+          "type": "registry:component",
+          "target": "@components/glass/dom-snapshot.ts"
+        },
+        {
+          "path": "src/components/glass/engine.ts",
+          "type": "registry:component",
+          "target": "@components/glass/engine.ts"
+        },
+        {
+          "path": "src/components/glass/glass-app.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-app.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-button.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-button.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-card.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-card.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-layer.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-layer.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-lens.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-lens.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-tab-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-tab-bar.tsx"
+        },
+        {
+          "path": "src/components/glass/glass.css",
+          "type": "registry:file",
+          "target": "@components/glass/glass.css"
+        },
+        {
+          "path": "src/components/glass/snap.ts",
+          "type": "registry:component",
+          "target": "@components/glass/snap.ts"
+        },
+        {
+          "path": "src/components/glass/theme.ts",
+          "type": "registry:component",
+          "target": "@components/glass/theme.ts"
+        },
+        {
+          "path": "src/components/glass/themes.css",
+          "type": "registry:file",
+          "target": "@components/glass/themes.css"
+        },
+        {
+          "path": "src/components/glass/themes.ts",
+          "type": "registry:component",
+          "target": "@components/glass/themes.ts"
+        },
+        {
+          "path": "src/components/sign-in/icon.tsx",
+          "type": "registry:component",
+          "target": "@components/sign-in/icon.tsx"
+        },
+        {
+          "path": "src/components/sign-in/sign-in.css",
+          "type": "registry:file",
+          "target": "@components/sign-in/sign-in.css"
+        },
+        {
+          "path": "src/components/sign-in/sign-in.tsx",
+          "type": "registry:component",
+          "target": "@components/sign-in/sign-in.tsx"
+        },
+        {
+          "path": "src/components/sign-in/swell.tsx",
+          "type": "registry:component",
+          "target": "@components/sign-in/swell.tsx"
+        },
+        {
+          "path": "src/components/glass/GUIDE.md",
+          "type": "registry:file",
+          "target": "@components/glass/GUIDE.md"
+        },
+        {
+          "path": "src/components/glass/LICENSE",
+          "type": "registry:file",
+          "target": "@components/glass/LICENSE"
+        },
+        {
+          "path": "src/components/sign-in/GUIDE.md",
+          "type": "registry:file",
+          "target": "@components/sign-in/GUIDE.md"
+        },
+        {
+          "path": "public/glass-notices.txt",
+          "type": "registry:file",
+          "target": "~/public/glass-notices.txt"
+        }
+      ]
+    },
+    {
+      "name": "agent-skill",
+      "type": "registry:file",
+      "title": "Agent skill",
+      "description": "Teaches coding agents when and how to use the kit. Install it once per project.",
+      "files": [
+        {
+          "path": "registry/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/glassy/SKILL.md"
+        },
+        {
+          "path": "registry/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/glassy/SKILL.md"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+/* The sign-in screen. */
+@layer theme, base, components.glass, components.screens, utilities;
+
+@layer components.screens{
+  :where(.glass-app){
+    .swell{position:absolute;inset:0;width:100%;height:100%}
+    .sign-in>.mark{font-size:22px;font-weight:800;letter-spacing:-.02em;position:absolute;left:max(20px,calc((100vw - 1200px)/2));top:30px}
+    .sign-in{position:relative;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:60px;align-items:center;padding:100px max(20px,calc((100vw - 1200px)/2)) 40px;overflow:clip;background:var(--dawn)}
+    .sign-in h1{position:relative;align-self:start;margin:12vh 0 0;font-size:clamp(44px,7.4vw,96px);line-height:1;font-weight:700;letter-spacing:-.05em;max-width:8ch}
+    .sign-card[data-glass-tone=light]{--error-line:#7f1a03}
+    .sign-card{position:relative;isolation:isolate;padding:22px;transition:opacity .25s}
+    .sign-in h1{transition:opacity .25s}
+    .sign-card[data-off],.sign-in h1:has(+[data-off]){opacity:0}
+    .grow{display:flow-root}
+    .grow form{display:grid;gap:16px}
+    .wide-tabs{display:flex}
+    .wide-tabs .glass-bar-item{flex:1;padding:0 8px}
+    .field{display:grid;gap:6px;font-weight:600;font-size:15px}
+    .field input{font-weight:400;font-size:17px;min-height:52px}
+    .field>span{color:var(--error-line);font-size:15px}
+    .field[data-wrong] input,.code[data-wrong] i{box-shadow:inset 0 0 0 2px var(--error-line)}
+    .sign-card input{background:color-mix(in srgb,currentColor 9%,transparent);color:inherit}
+    .sign-card .wide{width:100%}
+    [aria-busy=true]:is(button,label){animation:breathe 1s ease-in-out infinite alternate}
+    .ways{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .ways button{display:flex;align-items:center;justify-content:center;gap:9px;height:50px;border:0;border-radius:var(--pill,999px);font-weight:600;background:color-mix(in srgb,currentColor 9%,transparent)}
+    .ways button:first-child{grid-column:1/-1}
+    .tiny{margin:0;font-size:14px}
+    .code-step{display:grid;gap:16px;padding:8px 4px 2px}
+    .code-step p{margin:0;overflow-wrap:anywhere}
+    .code{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+    .code input{position:absolute;inset:0;height:100%;opacity:0;font-size:16px}
+    .code i{display:grid;place-items:center;height:64px;border-radius:calc(var(--large,32px)*.5);background:color-mix(in srgb,currentColor 9%,transparent);font:700 28px/1 var(--font,Hanken);font-variant-numeric:tabular-nums}
+    .code i span{animation:digit .5s linear(0,.18,.52,.82,1.03,1.13,1.14,1.1,1.05,1.01,.99,.985,.99,1) both}
+    .code:focus-within i[data-on]{box-shadow:inset 0 0 0 2px currentColor}
+    .say{min-height:2.9em}
+    .say[data-bad]{color:var(--error-line);font-weight:600}
+    .plain{justify-self:start;height:44px;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:0}
+
+    @media(max-width:899px){
+      .sign-in>.mark{top:26px}
+      .sign-in{grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;padding:84px 16px 32px}
+      .sign-in h1{margin:0;max-width:none;font-size:42px}
+      .sign-card{width:100%;max-width:440px;justify-self:center}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      [aria-busy=true],.code i span{animation:none!important}
+    }
+  }
+  @keyframes breathe{to{opacity:.55}}
+  @keyframes digit{from{transform:translateY(-.42em) scale(.86);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
+}

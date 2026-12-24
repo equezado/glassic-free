@@ -1,0 +1,39 @@
+/* Bars, buttons and fields. The menu, dialog, card and switch carry their styles as classes. */
+@layer theme, base, components.glass, components.screens, utilities;
+
+@layer components.glass{
+  /* Plain elements inside <GlassApp>. Anything more specific wins. */
+  html{-webkit-text-size-adjust:100%;overflow-x:clip}
+  body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.45 var(--font),ui-sans-serif,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+  :where(.glass-app *,[data-glass-host] *,[data-glass-popup] *){min-width:0}
+  :where(.glass-app,[data-glass-host],[data-glass-popup]) button{cursor:pointer}
+  :where(.glass-app) :where(:focus-visible){outline:2px solid var(--focus);outline-offset:3px}
+  :where(.glass-app) h2{font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.03em;margin:0}
+  :where(.glass-app) :is(input,textarea){font:inherit;color:var(--ink);background:var(--field);border:0;border-radius:14px;padding:11px 15px;width:100%;min-height:44px}
+  :where(.glass-app) :is(input,textarea)::placeholder{color:var(--soft);opacity:1}
+
+  .glass-bar{position:relative;isolation:isolate;display:inline-flex;align-items:center;border-radius:var(--pill,999px);padding:4px;background:rgb(255 255 255/.6);backdrop-filter:blur(12px);color:var(--bar-ink);--bar-ink:var(--glass-ink)}
+  .glass-bar[data-glass-tone=dark]{--bar-ink:#fff}
+  .glass-bar-item{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 18px;border:0;border-radius:var(--pill-in);background:none;color:var(--bar-ink);font-weight:600;font-size:15px;white-space:nowrap;cursor:pointer;user-select:none;-webkit-user-select:none;outline-offset:-3px}
+  .glass-bar-icon,.glass-bar-label{position:relative;z-index:20;display:flex}
+  .glass-bar-pill{position:absolute;inset:0;border-radius:var(--pill-in);background:var(--glass-pill)}
+  .glass-bar[data-glass-tone=dark] .glass-bar-pill{background:rgb(255 255 255/.2)}
+  [data-glass-moving] .glass-bar-pill{opacity:0}
+  .glass-button,.glass-group,.glass-input{position:relative;isolation:isolate;--on-glass:var(--glass-ink);color:var(--on-glass);background:rgb(255 255 255/.55)}
+  :is(.glass-button,.glass-group,.glass-input)[data-glass-tone=dark]{--on-glass:#fff}
+  .glass-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border:0;border-radius:var(--pill,999px);font-weight:600;font-size:17px;white-space:nowrap;user-select:none;-webkit-user-select:none}
+  .glass-button[data-solid]{background:var(--ink);color:var(--ground)}
+  .glass-group{display:inline-flex;border-radius:var(--pill,999px);padding:4px}
+  :is(.glass-button,.glass-group-item):is(:disabled,[aria-disabled=true]){cursor:default}
+  .glass-group-item:is(:disabled,[aria-disabled=true])>*{opacity:.45}
+  .glass-group-item{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border:0;border-radius:var(--pill-in);background:none;color:inherit;font-weight:600;font-size:16px;white-space:nowrap}
+  .glass-input{display:flex;align-items:center;gap:10px;height:52px;padding:0 20px;border-radius:var(--pill,999px);cursor:text}
+  .glass-input>svg{flex:none}
+  .glass-input input{background:none;padding:0;border-radius:0;color:inherit;outline:none;-webkit-appearance:none;appearance:none}
+  .glass-input input::placeholder{color:inherit;opacity:.78}
+  .glass-input:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:3px}
+
+  @media(max-width:380px){
+    .glass-group-item{padding:0 13px}
+  }
+}

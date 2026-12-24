@@ -1,0 +1,53 @@
+'use client'
+
+import { Toolbar, ToolbarButton } from '@ui-sdk/react/toolbar'
+import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from 'react'
+
+import { GlassLayer, GlassSwap } from './glass-layer'
+import { BAR_OPTICS } from './glass-tab-bar'
+import './glass.css'
+
+// GlassButton, GlassButtonGroup and GlassInput: the kit's plain controls. One material with the
+// tab bar (BAR_OPTICS), and light or dark with what is behind them. `solid` is glass filled with
+// ink: the one main action of a screen. The group is a toolbar (one tab stop, arrow keys move in
+// it) in a single body of glass; it is UI SDK's.
+
+type ButtonProps = { solid?: boolean; icon?: ReactNode; children?: ReactNode } & ButtonHTMLAttributes<HTMLButtonElement>
+
+export function GlassButton({ solid = false, icon, children, className = '', ...rest }: ButtonProps) {
+  return (
+    <button type="button" data-glass-host="" data-solid={solid || undefined} className={`glass-button ${className}`} {...rest}>
+      {solid ? <GlassLayer material="tinted" /> : <GlassLayer adaptive tint={0.34} blur={3} optics={BAR_OPTICS} />}
+      {icon && <GlassSwap>{icon}</GlassSwap>}
+      {children && <GlassSwap>{children}</GlassSwap>}
+    </button>
+  )
+}
+
+export function GlassButtonGroup({ children, className = '', ...aria }: { children: ReactNode; className?: string; 'aria-label': string }) {
+  return (
+    <Toolbar data-glass-host="" className={`glass-group ${className}`} {...aria}>
+      <GlassLayer adaptive tint={0.34} blur={3} optics={BAR_OPTICS} />
+      {children}
+    </Toolbar>
+  )
+}
+
+export function GlassButtonGroupItem({ icon, children, className = '', ...rest }: Omit<ButtonProps, 'solid'>) {
+  return (
+    <ToolbarButton className={`glass-group-item ${className}`} {...rest}>
+      {icon && <GlassSwap>{icon}</GlassSwap>}
+      <GlassSwap>{children}</GlassSwap>
+    </ToolbarButton>
+  )
+}
+
+export function GlassInput({ icon, className = '', ...rest }: { icon?: ReactNode } & InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <label data-glass-host="" className={`glass-input ${className}`}>
+      <GlassLayer swell={false} pull={false} adaptive tint={0.42} blur={4} optics={BAR_OPTICS} />
+      {icon}
+      <input {...rest} />
+    </label>
+  )
+}

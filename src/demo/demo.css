@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+@custom-variant dark (&:is(.dark *));
+
+/* The demo page only. Nothing here is installed. */
+:root{--demo-1:#ffd3e3;--demo-2:#a6e6cf;--demo-3:#ffdf8a;--demo-4:#ffb59c}
+:root:is([data-theme=dark],.dark){--demo-1:#33122a;--demo-2:#0c2f2a;--demo-3:#2a1c08;--demo-4:#4a1f3a}
+.demo{max-width:1160px;margin:auto;padding:56px 20px 72px}
+.demo-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;margin-bottom:36px}
+.demo-head h1{margin:0;font-size:clamp(48px,8vw,88px);line-height:1;font-weight:700;letter-spacing:-.05em}
+.demo-head a{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.demo-cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.demo-cell h2{font-size:20px;letter-spacing:-.02em;margin:12px 0 0}
+.demo-stage{position:relative;height:300px;border-radius:28px;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;align-content:center;justify-content:center;gap:14px;padding:20px}
+.demo-stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.demo-wide{grid-column:1/-1}
+.demo-plain{height:auto;padding:28px;background:var(--field)}
+.demo-round{width:52px;height:52px;padding:0}
+@media(max-width:760px){.demo-cells{grid-template-columns:minmax(0,1fr)}.demo-stage{padding:16px}}

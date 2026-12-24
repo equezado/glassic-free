@@ -1,0 +1,25 @@
+/* The palette. The six settings (brand colour, clarity, dark glass, roundness, bounce, font) are
+   in themes.ts, which writes --brand, --font, --pill and --large. Change colours here. */
+
+/* What shadcn's own components read, so a stock Card or Table on the same page follows the theme. */
+:root:root{
+  --background:var(--ground);--foreground:var(--ink);--card:var(--ground);--card-foreground:var(--ink);--popover:var(--ground);--popover-foreground:var(--ink);
+  --primary:var(--ink);--primary-foreground:var(--ground);--secondary:var(--field);--secondary-foreground:var(--ink);--muted:var(--field);--muted-foreground:var(--soft);
+  --accent:var(--field);--accent-foreground:var(--ink);--destructive:var(--error-line);--border:var(--line);--input:var(--line);--ring:var(--focus);
+}
+
+:root{
+  --font:'Hanken Grotesk Variable';--pill:999px;--large:32px;--pill-in:calc(var(--pill,999px) - 4px);
+  color-scheme:light;
+  /* Text on light glass, the selection inside a bar, and the shade under what floats. */
+  --glass-ink:#10204a;--glass-pill:rgb(16 40 96/.11);--glass-shade:rgb(8 18 48);
+  /* The page: text, quiet text, ground, quiet fields, lines, focus rings, errors. */
+  --ink:#10204a;--soft:#4c5a7d;--ground:#ffffff;--field:#eef3f8;--line:#dde5ee;--focus:var(--brand,#1d4fd7);--error-line:#b93517;
+  /* Fields of colour for glass to float over: sky, and the hills of the sign-in screen from back to front. */
+  --sky:#93d5f5;--dawn:#ffe3b0;--dawn-1:#ffb59c;--dawn-2:#ff7a5c;--dawn-3:#1d4fd7;--dawn-4:var(--sky);
+}
+:root:is([data-theme=dark],.dark){
+  color-scheme:dark;
+  --ink:#f2f5ff;--soft:#a9b4d3;--ground:#0a0f1f;--field:#172038;--line:#222d4a;--focus:#8fb0ff;--error-line:#ffab95;
+  --sky:#0d1734;--dawn:#1b1233;--dawn-1:#4a1f3a;--dawn-2:#8a3a2a;--dawn-3:#1c3f93;
+}
