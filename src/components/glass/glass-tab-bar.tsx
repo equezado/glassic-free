@@ -1,49 +1,36 @@
 'use client'
 
 import { SegmentedControl, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
-import type { ReactNode } from 'react'
 
-import { GlassLayer, type GlassOptics } from './glass-layer'
+import { GlassLayer } from './glass-layer'
 import { GlassLens } from './glass-lens'
-import { glassTheme } from './theme'
+import { BAR_OPTICS, type GlassTabsProps } from './glass-tabs'
 import './glass.css'
 
-// GlassTabBar: a bar of clear glass that floats over the page, with a drop of glass that carries
-// the selection. The bar turns dark over a dark part of the page and light over a light one.
-// Behaviour (one tab stop, arrow keys) is UI SDK's segmented control.
+// GlassTabBar: the main navigation of an app, for the bottom of the screen. Two to five places, each
+// an icon over a short word, on one bar of clear glass; a drop of glass travels to the chosen one,
+// under a press or dragged. For a choice inside a page, use GlassTabs (glass-tabs.tsx).
+//
+//   <GlassTabBar aria-label="Main" options={PLACES} value={place} onValueChange={setPlace} />
+//
+// It does not place itself: put it in a box with `position: fixed`. The chosen place takes the
+// colour `--tab-on`, the brand's by default.
 
-export type GlassTab<T extends string> = { value: T; label: string; icon?: ReactNode }
+export type { GlassTab } from './glass-tabs'
+export { BAR_OPTICS }
 
-/** The kit's bar: clear, a little frosted, bent in a narrow band at the rim. Shared by every glass bar and button on a screen. */
-export const BAR_OPTICS: GlassOptics = {
-  saturation: 1.25,
-  frostMix: 0.9,
-  bendDepth: 1.1,
-  dispersion: 0.22,
-  rim: 1.35,
-  reflection: 0.25,
-  inner: 0.6,
-  shadowSoftness: 1.3,
-  // Read each time, so it follows the theme.
-  dark: { get tintColor() { return glassTheme.dark } },
+export type GlassTabBarProps<T extends string> = GlassTabsProps<T> & {
+  /** `stacked`: icon over word. `auto`: that on a phone, and side by side on wider screens, for a bar that moves to the top there. */
+  layout?: 'stacked' | 'auto'
 }
 
-export function GlassTabBar<T extends string>({ options, value, onValueChange, tint = 0.34, blur = 3, className = '', ...aria }: {
-  options: readonly GlassTab<T>[]
-  /** `null`: none of them. */
-  value: T | null
-  onValueChange: (value: T) => void
-  'aria-label': string
-  tint?: number
-  blur?: number
-  className?: string
-}) {
+export function GlassTabBar<T extends string>({ options, value, onValueChange, layout = 'stacked', tint = 0.34, blur = 3, className = '', ...aria }: GlassTabBarProps<T>) {
   return (
-    <SegmentedControl<T> aria-label={aria['aria-label']} value={value} onValueChange={(next) => next !== null && onValueChange(next)} data-glass-host="" className={`glass-bar ${className}`}>
+    <SegmentedControl<T> aria-label={aria['aria-label']} value={value} onValueChange={(next) => next !== null && onValueChange(next)} data-glass-host="" data-layout={layout} className={`glass-bar glass-tab-bar ${className}`}>
       <GlassLayer swell={false} adaptive tint={tint} blur={blur} optics={BAR_OPTICS} />
       {value !== null && <GlassLens value={value} />}
       {options.map((o) => (
-        <SegmentedControlItem key={o.value} value={o.value} className="glass-bar-item">
+        <SegmentedControlItem key={o.value} value={o.value} data-on={o.value === value || undefined} className="glass-bar-item">
           {o.value === value && <span aria-hidden data-glass-highlight="" className="glass-bar-pill" />}
           {o.icon && <span className="glass-bar-icon">{o.icon}</span>}
           <span className="glass-bar-label">{o.label}</span>

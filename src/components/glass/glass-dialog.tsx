@@ -113,7 +113,7 @@ const LOOK = {
   solid: 'bg-(--ink) text-(--ground)',
   // The soft button's grey under red words (`current` would be red here): the pane's ink at 10%.
   destructive:
-    'bg-neutral-900/10 text-(--coral) hover:bg-neutral-900/15 group-data-[glass-tone=dark]/glass:bg-white/10  group-data-[glass-tone=dark]/glass:hover:bg-white/15',
+    'bg-neutral-900/10 text-(--error-line) hover:bg-neutral-900/15 group-data-[glass-tone=dark]/glass:bg-white/10  group-data-[glass-tone=dark]/glass:hover:bg-white/15',
 }
 
 /** The parts the dialog is made of: a dialog's, or an alert dialog's. The glass is the same. */
