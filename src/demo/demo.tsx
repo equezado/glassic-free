@@ -38,7 +38,7 @@ function Components() {
   const [asking, setAsking] = useState(false)
   return (
     <main className="demo">
-      <header className="demo-head"><h1>Glassy</h1><a href="#sign-in">See the sign-in screen</a></header>
+      <header className="demo-head"><h1>Glassic</h1><a href="#sign-in">See the sign-in screen</a></header>
       <div className="demo-cells">
         <Cell name="Button, button group and input" ground="--sky" back="--demo-4" front="--dawn-3" wide>
           <GlassButton solid icon={<Icon of={Add01Icon} />}>New note</GlassButton>
@@ -93,5 +93,5 @@ export function Demo() {
     addEventListener('hashchange', read)
     return () => removeEventListener('hashchange', read)
   }, [])
-  return <GlassApp>{hash === '#sign-in' ? <main><SignIn product="Glassy" onDone={() => (location.hash = '')} /></main> : <Components />}</GlassApp>
+  return <GlassApp>{hash === '#sign-in' ? <main><SignIn product="Glassic" onDone={() => (location.hash = '')} /></main> : <Components />}</GlassApp>
 }

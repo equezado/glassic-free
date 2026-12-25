@@ -1,4 +1,4 @@
-# Glassy
+# Glassic
 
 Glass components for React that bend, tint and light up what is behind them, by [Eric Quezado](https://www.ericquezado.com/). Free, for Tailwind 4 and shadcn. Try them at [ericquezado.com/glassy](https://www.ericquezado.com/glassy/).
 
@@ -16,10 +16,10 @@ The glass is drawn with WebGL, so it looks the same in Chrome and Safari. Withou
 You need React 19, Tailwind 4 and shadcn (`npx shadcn@latest init`). Everything:
 
 ```sh
-npx shadcn@latest add equezado/glassy-free/glassy equezado/glassy-free/agent-skill
+npx shadcn@latest add equezado/glassic-free/glassic equezado/glassic-free/agent-skill
 ```
 
-Or one piece, with the files it needs: `glass-button` (button, button group and input), `glass-tab-bar`, `glass-card`, `glass-menu`, `glass-dialog`, `glass-switch` or `sign-in`, each as `equezado/glassy-free/<name>`. The code lands in your project, and it is yours to change.
+Or one piece, with the files it needs: `glass-button` (button, button group and input), `glass-tab-bar`, `glass-card`, `glass-menu`, `glass-dialog`, `glass-switch` or `sign-in`, each as `equezado/glassic-free/<name>`. The code lands in your project, and it is yours to change.
 
 ## Use
 
@@ -43,7 +43,7 @@ export default function Page() {
 ## A prompt for your agent
 
 ```text
-Install equezado/glassy-free/glassy and equezado/glassy-free/agent-skill with shadcn, and read components/glass/GUIDE.md first.
+Install equezado/glassic-free/glassic and equezado/glassic-free/agent-skill with shadcn, and read components/glass/GUIDE.md first.
 Build <the screen> for <my product>. My brand colour is <…>.
 Then go through the guide's checklist on phone and desktop.
 ```

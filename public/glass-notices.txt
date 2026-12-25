@@ -1,8 +1,8 @@
-Glassy, by Eric Quezado, is under the MIT license below. It contains, or is used with, the open source
+Glassic, by Eric Quezado, is under the MIT license below. It contains, or is used with, the open source
 code and the font that follow. Keep this file with anything you build from it.
 
 ======================================================================
-Glassy, equezado/glassy-free
+Glassic, equezado/glassic-free
 ======================================================================
 MIT License
 

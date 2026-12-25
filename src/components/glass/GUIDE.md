@@ -1,4 +1,4 @@
-# Glassy: how to build with it
+# Glassic: how to build with it
 
 For the agent (or person) who installed these files. Read this once before you build.
 
@@ -40,7 +40,7 @@ import { GlassApp } from '@/components/glass/glass-app'
 | On or off | `Switch`; its colours are plain values, from `useTheme().tones` | `controls/Switch.tsx` |
 | Signing in or up | `SignIn`, a whole screen | `../sign-in/sign-in.tsx` |
 
-You may have only some of them. Add one with `npx shadcn@latest add equezado/glassy-free/<item>`, where the item is `glass-button`, `glass-tab-bar`, `glass-menu`, `glass-dialog`, `glass-card`, `glass-switch` or `sign-in`. `glassy` is all of it. They share files, so commit first: the command asks before it writes over one you changed.
+You may have only some of them. Add one with `npx shadcn@latest add equezado/glassic-free/<item>`, where the item is `glass-button`, `glass-tab-bar`, `glass-menu`, `glass-dialog`, `glass-card`, `glass-switch` or `sign-in`. `glassic` is all of it. They share files, so commit first: the command asks before it writes over one you changed.
 
 The comment under the imports of most files shows how it is used. Anything else (table, checkbox, tooltip) comes from shadcn and takes this theme's colours by itself.
 
