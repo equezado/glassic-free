@@ -1,9 +1,9 @@
 'use client'
 
 import { Toolbar, ToolbarButton } from '@ui-sdk/react/toolbar'
-import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from 'react'
+import { useContext, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react'
 
-import { GlassLayer, GlassSwap } from './glass-layer'
+import { GlassGroupContext, GlassLayer, GlassSwap } from './glass-layer'
 import { BAR_OPTICS } from './glass-tab-bar'
 import './glass.css'
 
@@ -25,9 +25,10 @@ export function GlassButton({ solid = false, icon, children, className = '', ...
 }
 
 export function GlassButtonGroup({ children, className = '', ...aria }: { children: ReactNode; className?: string; 'aria-label': string }) {
+  const lent = useContext(GlassGroupContext)
   return (
     <Toolbar data-glass-host="" className={`glass-group ${className}`} {...aria}>
-      <GlassLayer adaptive tint={0.34} blur={3} optics={BAR_OPTICS} />
+      {lent ?? <GlassLayer adaptive tint={0.34} blur={3} optics={BAR_OPTICS} />}
       {children}
     </Toolbar>
   )
