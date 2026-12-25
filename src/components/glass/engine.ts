@@ -1725,6 +1725,8 @@ function createEngine(): GlassEngine | null {
   const attr = gl.getAttribLocation(program, 'a')
   gl.enableVertexAttribArray(attr)
   gl.vertexAttribPointer(attr, 2, gl.FLOAT, false, 0, 0)
+  /** The longest side of a picture, in device px. */
+  const mostPx: number = gl.getParameter(gl.MAX_TEXTURE_SIZE)
 
   // Shared canvases for textured lenses: what lies beneath, and what rides on top.
   // Each view keeps its own pair of textures, so a frame that only moves the light re-uses them.
@@ -2671,6 +2673,14 @@ function createEngine(): GlassEngine | null {
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
     const devW = Math.max(2, Math.round(m.width * dpr))
     const devH = Math.max(2, Math.round(m.height * dpr))
+    // More than the GPU can hold in one picture: this glass stays empty for the frame. (A menu whose page
+    // jumps away as it closes is, for a moment, as tall as the jump.) Asked for anyway, the picture fails,
+    // and all the other glass on the page goes with it.
+    if (Math.max(devW, devH) > mostPx) {
+      v.ctx.clearRect(0, 0, v.canvas.width, v.canvas.height)
+      on.sent.length = 0
+      return
+    }
     if (v.canvas.width !== devW || v.canvas.height !== devH) {
       v.canvas.width = devW
       v.canvas.height = devH
