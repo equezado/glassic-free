@@ -22,6 +22,7 @@ import {
 import { Children, useContext, type ComponentProps, type ReactElement, type ReactNode } from 'react'
 
 import { GlassCard } from './glass-card'
+import { GlassGroupContext } from './glass-layer'
 import type { GlassTempo } from './engine'
 import { GlassPopupAnchor, GlassPopupContext, GlassPopupSurface, SURFACE_CARD, useGlassPopup } from './glass-popup'
 
@@ -99,7 +100,9 @@ export function GlassMenu({ children, tempo, ...options }: GlassMenuProps) {
   const popup = useGlassPopup({ opening: 'grow', tempo })
   return (
     <Menu {...options}>
-      <GlassPopupContext.Provider value={popup}>{children}</GlassPopupContext.Provider>
+      <GlassPopupContext.Provider value={popup}>
+        <GlassGroupContext.Provider value={<GlassPopupAnchor popup={popup} />}>{children}</GlassGroupContext.Provider>
+      </GlassPopupContext.Provider>
     </Menu>
   )
 }
@@ -132,9 +135,11 @@ export function GlassMenuContent({ children, className = '', side = 'bottom', al
       {popup && <GlassPopupSurface popup={popup} />}
       {/* A submenu inside is a surface of its own, not this menu's. */}
       <GlassPopupContext.Provider value={null}>
-        <div data-glass-list="" className="flex flex-col">
-          {children}
-        </div>
+        <GlassGroupContext.Provider value={null}>
+          <div data-glass-list="" className="flex flex-col">
+            {children}
+          </div>
+        </GlassGroupContext.Provider>
       </GlassPopupContext.Provider>
     </MenuContent>
   )

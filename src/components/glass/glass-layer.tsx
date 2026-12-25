@@ -1,6 +1,6 @@
 'use client'
 
-import { isValidElement, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createContext, isValidElement, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
 
 import { drawAround, drawDom } from './dom-snapshot'
 import {
@@ -147,6 +147,12 @@ export type GlassOptics = {
   /** Dark glass (on a dark page): its own tint cover (in place of `tint`), tint colour (in place of black; `tintColor` still wins) and rim line. Unset values follow the rest. */
   dark?: { tint?: number; tintColor?: string; borderColor?: string; borderAlpha?: number; outlineColor?: string; outlineAlpha?: number }
 }
+
+/**
+ * Glass that a group of buttons wears in place of its own: a GlassMenu puts its own here, so that a
+ * GlassButtonGroup inside it grows into the menu.
+ */
+export const GlassGroupContext = createContext<ReactNode>(null)
 
 export type GlassLayerProps = {
   /**
