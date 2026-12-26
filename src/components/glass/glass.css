@@ -22,7 +22,11 @@
   .glass-tab-bar{--tab-on:color-mix(in srgb,var(--brand) 68%,#000)}
   .glass-tab-bar[data-glass-tone=dark]{--tab-on:color-mix(in srgb,var(--brand) 30%,#fff)}
   .glass-tab-bar .glass-bar-item[data-on]{color:var(--tab-on)}
+  /* The tab bar's two layouts, each with its place. `auto` takes the second one below 900 px, further down: keep the two alike. */
+  .glass-tab-bar[data-pinned]{position:fixed;z-index:20;inset:calc(18px + env(safe-area-inset-top,0px)) 0 auto;width:max-content;max-width:calc(100% - 32px);margin-inline:auto}
+  .glass-tab-bar[data-layout=stacked][data-pinned]{inset:auto 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;width:auto;max-width:480px}
   .glass-tab-bar[data-layout=stacked] .glass-bar-item{flex:1 1 0;flex-direction:column;gap:2px;min-width:clamp(56px,20vw,84px);height:56px;padding:0 4px;font-size:12px}
+  .glass-tab-bar[data-layout=stacked][data-pinned] .glass-bar-item{min-width:0}
   .glass-tab-bar[data-layout=stacked] .glass-bar-icon svg{width:24px;height:24px}
   .glass-button,.glass-group,.glass-input{position:relative;isolation:isolate;--on-glass:var(--glass-ink);color:var(--on-glass);background:rgb(255 255 255/.55)}
   :is(.glass-button,.glass-group,.glass-input)[data-glass-tone=dark]{--on-glass:#fff}
@@ -40,6 +44,7 @@
   .glass-input:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:3px}
 
   @media(max-width:899px){
+    .glass-tab-bar[data-layout=auto][data-pinned]{inset:auto 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;width:auto;max-width:480px}
     .glass-tab-bar[data-layout=auto] .glass-bar-item{flex:1 1 0;flex-direction:column;gap:2px;min-width:56px;height:56px;padding:0 4px;font-size:12px}
     .glass-tab-bar[data-layout=auto] .glass-bar-icon svg{width:24px;height:24px}
   }

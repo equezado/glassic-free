@@ -737,7 +737,7 @@
       "name": "glass-tab-bar",
       "type": "registry:ui",
       "title": "Glass tab bar",
-      "description": "The main navigation of an app: icons over words, and a drop of glass that travels between them.",
+      "description": "The main navigation of an app: pinned to the top of large screens with words beside icons, to the bottom of small ones with words under icons.",
       "docs": "Wrap the page in <GlassApp> (components/glass/glass-app.tsx). Read components/glass/GUIDE.md before you change anything.",
       "categories": [
         "glass"
