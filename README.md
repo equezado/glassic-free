@@ -21,7 +21,7 @@ npx shadcn@latest add equezado/glassic-free/glassic equezado/glassic-free/agent-
 
 Or one piece, with the files it needs, as `equezado/glassic-free/<name>`: `glass-button` (button, button group and input), `glass-tabs`, `glass-tab-bar`, `glass-menu`, `glass-popover`, `glass-select`, `glass-search`, `glass-checkbox`, `glass-switch`, `glass-slider`, `glass-date-reel`, `glass-slide-to-confirm`, `glass-card`, `glass-accordion`, `glass-dialog`, `glass-toast`, `glass-badge` or `sign-in`. The code lands in your project, and it is yours to change.
 
-**If you installed it before 26 December 2026:** the bar that was called `GlassTabBar` is now `GlassTabs`, in `glass-tabs.tsx`. `GlassTabBar` is a new component, with icons over words, for the main navigation of an app. Before you install again, rename yours to `GlassTabs`; it takes the same props.
+**If you installed it before 26 December 2026:** the bar that was called `GlassTabBar` is now `GlassTabs`, in `glass-tabs.tsx`. `GlassTabBar` is a new component, for the main navigation of an app: give it `pinned`, and it stands at the top of large screens with words beside its icons, and at the bottom of small ones with words under them. Before you install again, rename yours to `GlassTabs`; it takes the same props.
 
 ## Use
 

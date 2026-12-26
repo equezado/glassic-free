@@ -17,22 +17,21 @@ const PLACES = [
 
 export function Pinned() {
   const [value, setValue] = useState<(typeof PLACES)[number]['value']>('trips')
-  const bar = useRef<HTMLDivElement>(null)
+  const page = useRef<HTMLDivElement>(null)
   const place = PLACES.find((p) => p.value === value)!
 
   // The page under the bar has changed by itself: tell the glass to look again.
   useEffect(() => {
-    bar.current?.firstElementChild?.dispatchEvent(new Event('glass-page'))
+    page.current?.querySelector('[data-glass-host]')?.dispatchEvent(new Event('glass-page'))
   }, [value])
 
   return (
-    <div className="absolute inset-0 p-7" style={{ background: place.ground }}>
+    // Room for the bar: at the top on large screens, at the end on small ones.
+    <div ref={page} className="absolute inset-0 p-7 min-[900px]:pt-28 max-[899px]:pb-28" style={{ background: place.ground }}>
       <p className="text-4xl font-bold tracking-tight">{place.words}</p>
-      {/* In an app: position fixed, and room for the phone's own bar with env(safe-area-inset-bottom). */}
-      <div ref={bar} className="absolute inset-x-4 bottom-4 flex justify-center">
-        <GlassTabBar aria-label="Main" className="w-full max-w-96"
-          options={PLACES} value={value} onValueChange={setValue} />
-      </div>
+      {/* `absolute` keeps it inside this box. Leave it out in an app: there the bar is pinned to the window. */}
+      <GlassTabBar pinned aria-label="Main" className="absolute"
+        options={PLACES} value={value} onValueChange={setValue} />
     </div>
   )
 }

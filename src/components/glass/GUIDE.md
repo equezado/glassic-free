@@ -33,7 +33,7 @@ import { GlassApp } from '@/components/glass/glass-app'
 | Button | `GlassButton` (`solid`, `icon`) | `glass-button.tsx` |
 | Two or more buttons in one body | `GlassButtonGroup` + `GlassButtonGroupItem` | `glass-button.tsx` |
 | Text field over a picture | `GlassInput` (`icon`, and what an `input` takes) | `glass-button.tsx` |
-| The main navigation of an app: 2 to 5 places with icons | `GlassTabBar` (`options`, `value`, `onValueChange`; `layout="auto"` puts the words beside the icons on wide screens) | `glass-tab-bar.tsx` |
+| The main navigation of an app: 2 to 5 places with icons | `GlassTabBar` (`pinned`, `options`, `value`, `onValueChange`): on top on large screens, at the bottom on small ones, see below | `glass-tab-bar.tsx` |
 | A choice of 2 to 5 inside a page | `GlassTabs` (`options`, `value`, `onValueChange`) | `glass-tabs.tsx` |
 | Choose one of 5 to 15 | `GlassSelect` (`label`, `options`, `value`, `onValueChange`) | `glass-select.tsx` |
 | A small panel that a button unfolds into | `GlassPopover`, `GlassPopoverTrigger`, `GlassPopoverContent`, `GlassPopoverClose`, … | `glass-popover.tsx` |
@@ -48,6 +48,20 @@ import { GlassApp } from '@/components/glass/glass-app'
 | A form or panel over a picture | `GlassCard` | `glass-card.tsx` |
 | On or off, a tick, an amount | `Switch`, `Checkbox`, `RangeSlider`; colours are plain values, from `useTheme().tones` | `controls/` |
 | Signing in or up | `SignIn`, a whole screen | `../sign-in/sign-in.tsx` |
+
+### The tab bar on large and small screens
+
+The tab bar has two layouts, and each has one place. Never mix them.
+
+| Screen | Layout | Place |
+| --- | --- | --- |
+| Large, 900 px and wider | Icon and word side by side | Pinned to the **top** |
+| Small, below 900 px | Icon above word | Pinned to the **bottom** |
+
+- `<GlassTabBar pinned … />` does both by itself. This is the one to use, unless the bar shares a header with a logo or a menu.
+- In such a header leave out `pinned`. The layout still follows the screen; pin the header to the top yourself, and below 900 px give the bar `position: fixed` at the bottom, with `env(safe-area-inset-bottom)`.
+- Don't set `layout`: `beside` and `stacked` are for previews and windows that are not the screen.
+- Keep free what it covers: some 90 px at the top of the page on large screens, and 100 px at its end on small ones. Anything else you pin to the bottom of a small screen stands above the bar.
 
 You may have only some of them. Add one with `npx shadcn@latest add equezado/glassic-free/<item>`, where the item is the file's name, or `glass-switch`, `glass-checkbox`, `glass-slider` or `sign-in`. `glassic` is all of it. They share files, so commit first: the command asks before it writes over one you changed.
 
@@ -80,6 +94,7 @@ The picture skips `::before`, `::after`, shadows, rotation and conic gradients. 
 
 Open every screen at 1280 and at 390 px wide, in light and in dark, and look at it. Then:
 
+- [ ] The tab bar is on top at 1280 px, words beside icons, and at the bottom at 390 px, words under icons. It covers nothing at either end of the page.
 - [ ] Text on every field of colour and on glass is readable (4.5 to 1, or 3 to 1 when large).
 - [ ] Everything works with the keyboard alone, and Escape closes what floats.
 - [ ] With "reduce motion" on, everything still works and nothing jumps.
