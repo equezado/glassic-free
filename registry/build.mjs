@@ -17,20 +17,33 @@ const KIT = ['glass/glass-app.tsx']
 const FINISH = 'Wrap the page in <GlassApp> (components/glass/glass-app.tsx). Read components/glass/GUIDE.md before you change anything'
 const ui = (name, title, description, ...entries) => ({ name, type: 'registry:ui', title, description, entries, guides: [], docs: `${FINISH}.`, categories: ['glass'] })
 const block = (name, title, description, ...entries) => ({ name, type: 'registry:block', title, description, entries, guides: ['sign-in/GUIDE.md'], docs: `${FINISH}, then components/sign-in/GUIDE.md.`, categories: ['screens'] })
-const PARTS = ['glass/glass-button.tsx', 'glass/glass-tab-bar.tsx', 'glass/glass-card.tsx', 'glass/glass-menu.tsx', 'glass/glass-dialog.tsx', 'glass/controls/Switch.tsx']
+const PARTS = [
+  ui('glass-button', 'Glass button, button group and input', 'Buttons, a group of buttons in one body of glass, and a text field.', 'glass/glass-button.tsx'),
+  ui('glass-tabs', 'Glass tabs', 'A small choice, with a drop of glass that stretches as it travels.', 'glass/glass-tabs.tsx'),
+  ui('glass-tab-bar', 'Glass tab bar', 'The main navigation of an app: icons over words, and a drop of glass that travels between them.', 'glass/glass-tab-bar.tsx'),
+  ui('glass-menu', 'Glass menu', 'A menu that melts out of its button and gathers back into it.', 'glass/glass-menu.tsx'),
+  ui('glass-popover', 'Glass popover', 'A button that unfolds into a small panel, right where it stands.', 'glass/glass-popover.tsx'),
+  ui('glass-select', 'Glass select', 'A select whose list swells out of its button.', 'glass/glass-select.tsx'),
+  ui('glass-search', 'Glass search', 'A field that looks in several places at once and grows into its results.', 'glass/glass-search.tsx'),
+  ui('glass-checkbox', 'Glass checkbox', 'A checkbox with a cap of glass over its tick.', 'glass/controls/Checkbox.tsx'),
+  ui('glass-switch', 'Glass switch', 'A switch whose knob turns to clear glass while it is pressed.', 'glass/controls/Switch.tsx'),
+  ui('glass-slider', 'Glass slider', 'A slider whose thumb turns to clear glass while it is held.', 'glass/controls/RangeSlider.tsx'),
+  ui('glass-date-reel', 'Glass date reel', 'Wheels to choose a day, a time or both.', 'glass/glass-date-reel.tsx'),
+  ui('glass-slide-to-confirm', 'Glass slide to confirm', 'A track to slide a thumb of glass along, for one serious action.', 'glass/glass-slide-to-confirm.tsx'),
+  ui('glass-card', 'Glass card', 'A panel of frosted glass for a form over a picture.', 'glass/glass-card.tsx'),
+  ui('glass-accordion', 'Glass accordion', 'Tiles that part to let one open, or pills that open into cards.', 'glass/glass-accordion.tsx'),
+  ui('glass-dialog', 'Glass dialog', 'A dialog, or an alert that has to be answered.', 'glass/glass-dialog.tsx'),
+  ui('glass-toast', 'Glass toast', 'News that comes up out of the page, piles up and opens into a list.', 'glass/glass-toast.tsx'),
+  ui('glass-badge', 'Glass badge', 'A drop of coloured glass with words flowing through it.', 'glass/glass-badge.tsx'),
+]
 
-const all = (name, description) => block(name, 'Everything', description, ...PARTS, 'sign-in/sign-in.tsx')
+const all = (name, description) => block(name, 'Everything', description, ...PARTS.flatMap((p) => p.entries), 'sign-in/sign-in.tsx')
 const ITEMS = [
-  all('glassic', 'All eight components, the sign-in screen and the guides.'),
+  all('glassic', 'All nineteen components, the sign-in screen and the guides.'),
   // The kit's first name. Commands copied before the rename still ask for it.
   all('glassy', 'The old name of `glassic`. It installs the same files.'),
   ui('glass-app', 'Base', 'The glass engine, the theme in light and dark, the font and the guide.', 'glass/glass-layer.tsx'),
-  ui('glass-button', 'Glass button, button group and input', 'Buttons, a group of buttons in one body of glass, and a text field.', PARTS[0]),
-  ui('glass-tab-bar', 'Glass tab bar', 'Navigation or a small choice, with a drop of glass that stretches as it travels.', PARTS[1]),
-  ui('glass-card', 'Glass card', 'A panel of frosted glass for a form over a picture.', PARTS[2]),
-  ui('glass-menu', 'Glass menu', 'A menu that melts out of its button and gathers back into it.', PARTS[3]),
-  ui('glass-dialog', 'Glass dialog', 'A dialog, or an alert that has to be answered.', PARTS[4]),
-  ui('glass-switch', 'Glass switch', 'A switch whose knob turns to clear glass while it is pressed.', PARTS[5]),
+  ...PARTS,
   block('sign-in', 'Sign in', 'Sign in or sign up with an emailed code, a passkey or another account.', 'sign-in/sign-in.tsx'),
 ]
 
@@ -43,7 +56,7 @@ function follow(entries) {
     files.add(file)
     if (!/\.tsx?$/.test(file)) return
     const source = read(join(FROM, file)).replace(/^\s*(\/\/|\*).*$/gm, '')
-    for (const [, name] of source.matchAll(/(?:\bfrom|\bimport)\s*\(?\s*['"]([^'"]+)['"]/g)) {
+    for (const [, name] of source.matchAll(/(?:\bfrom|\bimport)\s*\(?\s*['"]([\w@./-]+)['"]/g)) {
       if (!name.startsWith('.')) {
         packages.add(name.startsWith('@') ? name.split('/').slice(0, 2).join('/') : name.split('/')[0])
         continue

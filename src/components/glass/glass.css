@@ -1,4 +1,4 @@
-/* Bars, buttons and fields. The menu, dialog, card and switch carry their styles as classes. */
+/* Bars, buttons and fields. The other components carry their styles as classes. */
 @layer theme, base, components.glass, components.screens, utilities;
 
 @layer components.glass{
@@ -19,12 +19,18 @@
   .glass-bar-pill{position:absolute;inset:0;border-radius:var(--pill-in);background:var(--glass-pill)}
   .glass-bar[data-glass-tone=dark] .glass-bar-pill{background:rgb(255 255 255/.2)}
   [data-glass-moving] .glass-bar-pill{opacity:0}
+  .glass-tab-bar{--tab-on:color-mix(in srgb,var(--brand) 68%,#000)}
+  .glass-tab-bar[data-glass-tone=dark]{--tab-on:color-mix(in srgb,var(--brand) 30%,#fff)}
+  .glass-tab-bar .glass-bar-item[data-on]{color:var(--tab-on)}
+  .glass-tab-bar[data-layout=stacked] .glass-bar-item{flex:1 1 0;flex-direction:column;gap:2px;min-width:clamp(56px,20vw,84px);height:56px;padding:0 4px;font-size:12px}
+  .glass-tab-bar[data-layout=stacked] .glass-bar-icon svg{width:24px;height:24px}
   .glass-button,.glass-group,.glass-input{position:relative;isolation:isolate;--on-glass:var(--glass-ink);color:var(--on-glass);background:rgb(255 255 255/.55)}
   :is(.glass-button,.glass-group,.glass-input)[data-glass-tone=dark]{--on-glass:#fff}
   .glass-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border:0;border-radius:var(--pill,999px);font-weight:600;font-size:17px;white-space:nowrap;user-select:none;-webkit-user-select:none}
   .glass-button[data-solid]{background:var(--ink);color:var(--ground)}
   .glass-group{display:inline-flex;border-radius:var(--pill,999px);padding:4px}
   :is(.glass-button,.glass-group-item):is(:disabled,[aria-disabled=true]){cursor:default}
+  .glass-button:is(:disabled,[aria-disabled=true]){opacity:.5}
   .glass-group-item:is(:disabled,[aria-disabled=true])>*{opacity:.45}
   .glass-group-item{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border:0;border-radius:var(--pill-in);background:none;color:inherit;font-weight:600;font-size:16px;white-space:nowrap}
   .glass-input{display:flex;align-items:center;gap:10px;height:52px;padding:0 20px;border-radius:var(--pill,999px);cursor:text}
@@ -32,6 +38,11 @@
   .glass-input input{background:none;padding:0;border-radius:0;color:inherit;outline:none;-webkit-appearance:none;appearance:none}
   .glass-input input::placeholder{color:inherit;opacity:.78}
   .glass-input:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:3px}
+
+  @media(max-width:899px){
+    .glass-tab-bar[data-layout=auto] .glass-bar-item{flex:1 1 0;flex-direction:column;gap:2px;min-width:56px;height:56px;padding:0 4px;font-size:12px}
+    .glass-tab-bar[data-layout=auto] .glass-bar-icon svg{width:24px;height:24px}
+  }
 
   @media(max-width:380px){
     .glass-group-item{padding:0 13px}

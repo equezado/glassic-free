@@ -4,8 +4,8 @@ Glass components for React that bend, tint and light up what is behind them, by 
 
 ![The components on fields of colour, and the sign-in screen](docs/preview.jpg)
 
-- **Eight components:** button, button group, input, tab bar, card, menu, dialog and switch.
-- **Two motions:** the menu melts out of its button, and the drop in the tab bar stretches as it travels.
+- **Nineteen components:** button, button group, tabs, tab bar, menu, popover, select, input, search, checkbox, switch, slider, date reel, slide to confirm, card, accordion, dialog, toast and badge.
+- **They move like a liquid:** the menu melts out of its button, the select's list swells and lets go, and the drop in the tabs stretches as it travels.
 - **One screen:** sign in and sign up, with an emailed code, a passkey or another account.
 - **Made for coding agents too:** a guide with the rules of the look, and a skill.
 
@@ -19,7 +19,9 @@ You need React 19, Tailwind 4 and shadcn (`npx shadcn@latest init`). Everything:
 npx shadcn@latest add equezado/glassic-free/glassic equezado/glassic-free/agent-skill
 ```
 
-Or one piece, with the files it needs: `glass-button` (button, button group and input), `glass-tab-bar`, `glass-card`, `glass-menu`, `glass-dialog`, `glass-switch` or `sign-in`, each as `equezado/glassic-free/<name>`. The code lands in your project, and it is yours to change.
+Or one piece, with the files it needs, as `equezado/glassic-free/<name>`: `glass-button` (button, button group and input), `glass-tabs`, `glass-tab-bar`, `glass-menu`, `glass-popover`, `glass-select`, `glass-search`, `glass-checkbox`, `glass-switch`, `glass-slider`, `glass-date-reel`, `glass-slide-to-confirm`, `glass-card`, `glass-accordion`, `glass-dialog`, `glass-toast`, `glass-badge` or `sign-in`. The code lands in your project, and it is yours to change.
+
+**If you installed it before 26 December 2026:** the bar that was called `GlassTabBar` is now `GlassTabs`, in `glass-tabs.tsx`. `GlassTabBar` is a new component, with icons over words, for the main navigation of an app. Before you install again, rename yours to `GlassTabs`; it takes the same props.
 
 ## Use
 

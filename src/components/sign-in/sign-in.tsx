@@ -6,7 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type Reac
 import { GlassButton } from '../glass/glass-button'
 import { GlassCard } from '../glass/glass-card'
 import { getGlassEngine, stepSpring } from '../glass/engine'
-import { GlassTabBar } from '../glass/glass-tab-bar'
+import { GlassTabs } from '../glass/glass-tabs'
 import { Icon } from './icon'
 import { Swell, type Hill } from './swell'
 import './sign-in.css'
@@ -76,7 +76,7 @@ export function SignIn({ product, onDone }: { product: string; onDone: (name?: s
         <Grow>
           {step === 'start' ? (
             <form onSubmit={send} noValidate>
-              <GlassTabBar aria-label="Sign in or open an account" className="wide-tabs" options={[{ value: 'in', label: 'Sign in' }, { value: 'up', label: 'New account' }]} value={way} onValueChange={(v) => { setWay(v); setWrong(null) }} />
+              <GlassTabs aria-label="Sign in or open an account" className="wide-tabs" options={[{ value: 'in', label: 'Sign in' }, { value: 'up', label: 'New account' }]} value={way} onValueChange={(v) => { setWay(v); setWrong(null) }} />
               {way === 'up' && <Field id="in-name" label="Name" autoComplete="name" value={name} onChange={setName} wrong={wrong?.at === 'name' ? wrong.say : ''} />}
               <Field id="in-email" label="Email" type="email" autoComplete="email" value={email} onChange={setEmail} wrong={wrong?.at === 'email' ? wrong.say : ''} />
               <GlassButton solid type="submit" aria-busy={busy === 'email'} className="wide">{busy === 'email' ? 'Sending a code' : 'Email me a code'}</GlassButton>

@@ -19,7 +19,7 @@ import { GlassApp } from '@/components/glass/glass-app'
 ## The rules of the look
 
 1. Glass is for controls, navigation and what floats: bars, buttons, menus, dialogs. Lists, tables, numbers and long text sit on a solid colour.
-2. No glass on glass. A button inside a card or a dialog of glass is a plain tinted button (see `.ways button` in `sign-in/sign-in.css`). The one exception is the main action or a tab bar at the top of a form, as in the sign-in card.
+2. No glass on glass. A button inside a card or a dialog of glass is a plain tinted button (see `.ways button` in `sign-in/sign-in.css`). The one exception is the main action or tabs at the top of a form, as in the sign-in card.
 3. Glass needs something behind it to bend. Put it over a full-width field of flat, saturated colour, a drawing or a photo. Over plain white it is only grey.
 4. About 8 pieces of glass on screen at once. Never one per list row.
 5. One `solid` button per screen: the main action.
@@ -33,16 +33,25 @@ import { GlassApp } from '@/components/glass/glass-app'
 | Button | `GlassButton` (`solid`, `icon`) | `glass-button.tsx` |
 | Two or more buttons in one body | `GlassButtonGroup` + `GlassButtonGroupItem` | `glass-button.tsx` |
 | Text field over a picture | `GlassInput` (`icon`, and what an `input` takes) | `glass-button.tsx` |
-| Navigation, or a choice of 2 to 5 | `GlassTabBar` (`options`, `value`, `onValueChange`) | `glass-tab-bar.tsx` |
+| The main navigation of an app: 2 to 5 places with icons | `GlassTabBar` (`options`, `value`, `onValueChange`; `layout="auto"` puts the words beside the icons on wide screens) | `glass-tab-bar.tsx` |
+| A choice of 2 to 5 inside a page | `GlassTabs` (`options`, `value`, `onValueChange`) | `glass-tabs.tsx` |
+| Choose one of 5 to 15 | `GlassSelect` (`label`, `options`, `value`, `onValueChange`) | `glass-select.tsx` |
+| A small panel that a button unfolds into | `GlassPopover`, `GlassPopoverTrigger`, `GlassPopoverContent`, `GlassPopoverClose`, … | `glass-popover.tsx` |
+| Search that looks in several places | `GlassSearch` (`layers`, `onAction`) | `glass-search.tsx` |
+| Questions and answers, or things that open one at a time | `GlassAccordion` (`variant="tiles"`, or pills), `GlassAccordionItem`, … | `glass-accordion.tsx` |
+| Say what has just happened | `GlassToaster` once near the root, then `toast('…')` from anywhere | `glass-toast.tsx` |
+| "New" on the corner of a card | `GlassBadge` | `glass-badge.tsx` |
+| Choose a day or a time | `GlassDateReel` (`mode`) | `glass-date-reel.tsx` |
+| A serious action, done often | `GlassSlideToConfirm` (`onConfirm`) | `glass-slide-to-confirm.tsx` |
 | Menu that melts out of its button | `GlassMenu`, `GlassMenuTrigger`, `GlassMenuContent`, `GlassMenuItem`, … | `glass-menu.tsx` |
 | Ask before something serious | `GlassDialog` (`alert`), `GlassDialogContent`, `GlassDialogTitle`, … | `glass-dialog.tsx` |
 | A form or panel over a picture | `GlassCard` | `glass-card.tsx` |
-| On or off | `Switch`; its colours are plain values, from `useTheme().tones` | `controls/Switch.tsx` |
+| On or off, a tick, an amount | `Switch`, `Checkbox`, `RangeSlider`; colours are plain values, from `useTheme().tones` | `controls/` |
 | Signing in or up | `SignIn`, a whole screen | `../sign-in/sign-in.tsx` |
 
-You may have only some of them. Add one with `npx shadcn@latest add equezado/glassic-free/<item>`, where the item is `glass-button`, `glass-tab-bar`, `glass-menu`, `glass-dialog`, `glass-card`, `glass-switch` or `sign-in`. `glassic` is all of it. They share files, so commit first: the command asks before it writes over one you changed.
+You may have only some of them. Add one with `npx shadcn@latest add equezado/glassic-free/<item>`, where the item is the file's name, or `glass-switch`, `glass-checkbox`, `glass-slider` or `sign-in`. `glassic` is all of it. They share files, so commit first: the command asks before it writes over one you changed.
 
-The comment under the imports of most files shows how it is used. Anything else (table, checkbox, tooltip) comes from shadcn and takes this theme's colours by itself.
+The comment under the imports of most files shows how it is used. Anything else (table, calendar, tooltip) comes from shadcn and takes this theme's colours by itself.
 
 ## Make it yours
 
@@ -50,7 +59,7 @@ The comment under the imports of most files shows how it is used. Anything else 
   - fields of colour: `--sky`, `--dawn` to `--dawn-4`, and any you add
   - text: `--ink`, `--soft`, and `--glass-ink` (on light glass)
   - dark glass: `dark` in `themes.ts`, `--glass-pill`, `--glass-shade`
-  - `tones` in `themes.ts`: switches
+  - `tones` in `themes.ts`: switches and sliders
 - **Your styles win.** Everything is in CSS layers below Tailwind's utilities, so `className="mt-8"` works as expected.
 
 ## Leave alone

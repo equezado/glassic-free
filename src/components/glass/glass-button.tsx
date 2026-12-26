@@ -4,7 +4,7 @@ import { Toolbar, ToolbarButton } from '@ui-sdk/react/toolbar'
 import { useContext, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react'
 
 import { GlassGroupContext, GlassLayer, GlassSwap } from './glass-layer'
-import { BAR_OPTICS } from './glass-tab-bar'
+import { BAR_OPTICS } from './glass-tabs'
 import './glass.css'
 
 // GlassButton, GlassButtonGroup and GlassInput: the kit's plain controls. One material with the
@@ -12,12 +12,12 @@ import './glass.css'
 // ink: the one main action of a screen. The group is a toolbar (one tab stop, arrow keys move in
 // it) in a single body of glass; it is UI SDK's.
 
-type ButtonProps = { solid?: boolean; icon?: ReactNode; children?: ReactNode } & ButtonHTMLAttributes<HTMLButtonElement>
+type ButtonProps = { solid?: boolean; icon?: ReactNode; children?: ReactNode; /** How much of the page its glass covers, 0 to 1. */ tint?: number } & ButtonHTMLAttributes<HTMLButtonElement>
 
-export function GlassButton({ solid = false, icon, children, className = '', ...rest }: ButtonProps) {
+export function GlassButton({ solid = false, icon, children, tint = 0.34, className = '', ...rest }: ButtonProps) {
   return (
     <button type="button" data-glass-host="" data-solid={solid || undefined} className={`glass-button ${className}`} {...rest}>
-      {solid ? <GlassLayer material="tinted" /> : <GlassLayer adaptive tint={0.34} blur={3} optics={BAR_OPTICS} />}
+      {solid ? <GlassLayer material="tinted" /> : <GlassLayer adaptive tint={tint} blur={3} optics={BAR_OPTICS} />}
       {icon && <GlassSwap>{icon}</GlassSwap>}
       {children && <GlassSwap>{children}</GlassSwap>}
     </button>
@@ -34,7 +34,7 @@ export function GlassButtonGroup({ children, className = '', ...aria }: { childr
   )
 }
 
-export function GlassButtonGroupItem({ icon, children, className = '', ...rest }: Omit<ButtonProps, 'solid'>) {
+export function GlassButtonGroupItem({ icon, children, className = '', ...rest }: Omit<ButtonProps, 'solid' | 'tint'>) {
   return (
     <ToolbarButton className={`glass-group-item ${className}`} {...rest}>
       {icon && <GlassSwap>{icon}</GlassSwap>}

@@ -23,7 +23,7 @@ type Theme = {
   bounce: number
   /** A family that is loaded: see the imports in glass-app.tsx. */
   font: string
-  /** Text and rails of switches, which take plain colours. Light, then dark. */
+  /** Text and rails of switches and sliders, which take plain colours. Light, then dark. */
   tones: [Tones, Tones]
 }
 type Tones = { ink: string; rail: string }
