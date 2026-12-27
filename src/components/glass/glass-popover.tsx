@@ -27,6 +27,7 @@ import { Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverTitle
 import { useContext, type ComponentProps, type ReactNode } from 'react'
 
 import type { GlassTempo } from './engine'
+import { BUTTON_GLASS } from './glass-button'
 import { GlassPopupAnchor, GlassPopupContext, GlassPopupSurface, OVER_CENTER, OVER_EDGE, spellLabel, useGlassPopup } from './glass-popup'
 
 export type GlassPopoverProps = PopoverProps & {
@@ -72,7 +73,7 @@ const OVER = {
 }
 
 export function GlassPopover({ children, from = 'bottom', tempo, ...options }: GlassPopoverProps) {
-  const popup = useGlassPopup({ opening: 'morph', from, tempo })
+  const popup = useGlassPopup({ opening: 'morph', from, control: BUTTON_GLASS, tempo })
   return (
     <Popover {...options}>
       <GlassPopupContext.Provider value={popup}>{children}</GlassPopupContext.Provider>
@@ -80,13 +81,13 @@ export function GlassPopover({ children, from = 'bottom', tempo, ...options }: G
   )
 }
 
-/** The button that unfolds into the popover: Select's button, in Button's glass with its light and shadow. */
+/** The button that unfolds into the popover. Shut, it is a GlassButton: the same class, size, words and glass, so give an icon the size it has in one. */
 export function GlassPopoverTrigger({ children, className = '', ...rest }: GlassPopoverTriggerProps) {
   const popup = useContext(GlassPopupContext)
   return (
     <PopoverTrigger
       data-glass-host=""
-      className={`inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-(--pill) border border-black/10 bg-white/60 px-5 text-[16px] font-medium whitespace-nowrap text-(--glass-ink) outline-none select-none focus-visible:ring-2 focus-visible:ring-(--focus) disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-(--glass-ink) [&_svg]:size-4 [&_svg]:shrink-0 ${className}`}
+      className={`glass-button shrink-0 ${className}`}
       {...rest}
     >
       {popup && <GlassPopupAnchor popup={popup} />}

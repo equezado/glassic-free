@@ -120,7 +120,7 @@ export function GlassMenuTrigger({ children, asChild = false, className = '', ..
     <MenuTrigger
       type="button"
       data-glass-host=""
-      className={`glass-button ${className}`}
+      className={`glass-button shrink-0 ${className}`}
       {...rest}
     >
       {popup && <GlassPopupAnchor popup={popup} />}

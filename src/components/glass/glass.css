@@ -31,6 +31,7 @@
   .glass-button,.glass-group,.glass-input{position:relative;isolation:isolate;--on-glass:var(--glass-ink);color:var(--on-glass);background:rgb(255 255 255/.55)}
   :is(.glass-button,.glass-group,.glass-input)[data-glass-tone=dark]{--on-glass:#fff}
   .glass-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border:0;border-radius:var(--pill,999px);font-weight:600;font-size:17px;white-space:nowrap;user-select:none;-webkit-user-select:none}
+  .glass-button svg{flex:none}
   .glass-button[data-solid]{background:var(--ink);color:var(--ground)}
   .glass-group{display:inline-flex;border-radius:var(--pill,999px);padding:4px}
   :is(.glass-button,.glass-group-item):is(:disabled,[aria-disabled=true]){cursor:default}

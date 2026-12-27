@@ -960,9 +960,19 @@
           "target": "@components/glass/glass-app.tsx"
         },
         {
+          "path": "src/components/glass/glass-button.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-button.tsx"
+        },
+        {
           "path": "src/components/glass/glass-layer.tsx",
           "type": "registry:component",
           "target": "@components/glass/glass-layer.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-lens.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-lens.tsx"
         },
         {
           "path": "src/components/glass/glass-popover.tsx",
@@ -973,6 +983,11 @@
           "path": "src/components/glass/glass-popup.tsx",
           "type": "registry:component",
           "target": "@components/glass/glass-popup.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-tabs.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-tabs.tsx"
         },
         {
           "path": "src/components/glass/glass.css",
@@ -1046,9 +1061,19 @@
           "target": "@components/glass/glass-app.tsx"
         },
         {
+          "path": "src/components/glass/glass-button.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-button.tsx"
+        },
+        {
           "path": "src/components/glass/glass-layer.tsx",
           "type": "registry:component",
           "target": "@components/glass/glass-layer.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-lens.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-lens.tsx"
         },
         {
           "path": "src/components/glass/glass-popup.tsx",
@@ -1059,6 +1084,11 @@
           "path": "src/components/glass/glass-select.tsx",
           "type": "registry:component",
           "target": "@components/glass/glass-select.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-tabs.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-tabs.tsx"
         },
         {
           "path": "src/components/glass/glass.css",

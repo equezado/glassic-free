@@ -6,6 +6,7 @@
 //
 //   <GlassSelect label="Role" placeholder="Pick a role" options={[{ value: 'admin', label: 'Admin' }]} />
 //
+// Shut, its button is a GlassButton as wide as the select: the same class, size, words and glass.
 // UI SDK owns the behaviour (keyboard, typeahead, focus, the top layer, positioning, ARIA); the
 // kit's engine owns the material. Needs @ui-sdk/core and @ui-sdk/react.
 // Without WebGL2 it is a plain frosted list.
@@ -15,6 +16,7 @@ import { Select, SelectContent, SelectItem, SelectLabel, SelectList, SelectTrigg
 import type { CSSProperties, ReactNode } from 'react'
 
 import type { GlassTempo } from './engine'
+import { BUTTON_GLASS } from './glass-button'
 import { GlassPopupAnchor, GlassPopupSurface, useGlassPopup } from './glass-popup'
 
 export type GlassSelectOption = { value: string; label: ReactNode; disabled?: boolean }
@@ -34,7 +36,7 @@ export type GlassSelectProps = {
 }
 
 export function GlassSelect({ label, options, value, defaultValue, onValueChange, placeholder, disabled, name, tempo, className = '' }: GlassSelectProps) {
-  const popup = useGlassPopup({ matchWidth: true, tempo })
+  const popup = useGlassPopup({ matchWidth: true, control: BUTTON_GLASS, tempo })
   const controlled = value !== undefined ? { value } : {}
   const initial = defaultValue !== undefined ? { defaultValue } : {}
 
@@ -51,11 +53,11 @@ export function GlassSelect({ label, options, value, defaultValue, onValueChange
         <SelectLabel className="text-[16px] font-semibold text-inherit">{label}</SelectLabel>
         <SelectTrigger
           data-glass-host=""
-          className="flex h-12 w-full cursor-pointer items-center justify-between rounded-(--pill) border border-black/10 bg-white/60 pr-4 pl-5 text-[16px] font-medium text-(--glass-ink) outline-none select-none focus-visible:ring-2 focus-visible:ring-(--focus) disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-(--glass-ink)"
+          className="glass-button w-full justify-between"
         >
           <GlassPopupAnchor popup={popup} />
-          <SelectValue />
-          <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4 shrink-0 opacity-60">
+          <SelectValue className="truncate" />
+          <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0 opacity-60">
             <path d="m6 9 6 6 6-6" />
           </svg>
         </SelectTrigger>

@@ -359,6 +359,8 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
   let cardTint: Rgb = [1, 1, 1]
   /** The glass reads as light (dark text on it, a black hairline) or dark. */
   let lightTone = true
+  /** The same of the control, which may differ when it has its own glass. */
+  let lightControl = true
   let panelRadius = 24
 
   const isOpen = () => !!content && content.hasAttribute('data-open') && !content.hasAttribute('data-ending-style')
@@ -756,7 +758,7 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
             x: lerp(lerp(glowAt.x, 0, home), blob?.x ?? 0, wide),
             y: lerp(lerp(glowAt.y - sway.y, 0, home), blob?.y ?? 0, wide),
             r: lerp(lerp(reach, Math.min(reach, a.height * sc * MORPH.closeGlowReach), home), Math.max(reach, 2 * tune.cover * Math.hypot(blob?.hx ?? 0, blob?.hy ?? 0)), wide),
-            amount: Math.max(0, glow.x) * tune.amount * (lightTone ? 1 : 0.3) * (glowList && !carried ? smooth(Math.min(tune.selectLeave, 0.99), 1, t) : 1),
+            amount: Math.max(0, glow.x) * tune.amount * lerp(lightControl ? 1 : 0.3, lightTone ? 1 : 0.3, glowList ? 1 : wide) * (glowList && !carried ? smooth(Math.min(tune.selectLeave, 0.99), 1, t) : 1),
             blob: glowWide || glowList ? 1 : 0,
             spill: tune.halo,
           }
@@ -905,7 +907,8 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
         bendCurve: lerp(1.6, CARD.bendCurve, card),
         bendDepth: lerp(own?.bendDepth ?? 1, CARD.bendDepth, card),
         saturation: lerp(own?.saturation ?? CARD.saturation, CARD.saturation, card),
-        frostEdge: own ? lerp(1, CARD.frostEdge, card) : CARD.frostEdge,
+        // (Beside a surface of its own glass, the frost at the rim is that surface's: the lens has one for both.)
+        frostEdge: own && (grows || !s.blob) ? lerp(1, CARD.frostEdge, card) : CARD.frostEdge,
         fresnel: 1 - card,
         ...(card ? {} : { inner: own?.inner ?? 0.45, reflection: own?.reflection ?? 0.25, rim: own?.rim ?? 1.35 }),
       },
@@ -998,7 +1001,7 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
           back.setTransform(1, 0, 0, 1, 0, 0)
           back.drawImage(page.canvas, 0, 0)
           back.restore()
-          if (control && card === 0) lookBehind(target, back.getTransform(), box, s.a)
+          if (control && card === 0 && page !== panelPage) lookBehind(target, back.getTransform(), box, s.a)
           // The same picture of the page as last time: the engine keeps its texture, so an
           // opening uploads the page once and not on every frame.
           return again || recoloured
@@ -1108,6 +1111,7 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
       }
     }
     lightTone = light
+    lightControl = bright
     if (control && ready && before.some((v, i) => Math.abs(v - tint[i]) > 0.01)) {
       tintWas = now
       tintT = 0
