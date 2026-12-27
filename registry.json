@@ -854,6 +854,11 @@
           "target": "@components/glass/glass-app.tsx"
         },
         {
+          "path": "src/components/glass/glass-button.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-button.tsx"
+        },
+        {
           "path": "src/components/glass/glass-card.tsx",
           "type": "registry:component",
           "target": "@components/glass/glass-card.tsx"
@@ -864,6 +869,11 @@
           "target": "@components/glass/glass-layer.tsx"
         },
         {
+          "path": "src/components/glass/glass-lens.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-lens.tsx"
+        },
+        {
           "path": "src/components/glass/glass-menu.tsx",
           "type": "registry:component",
           "target": "@components/glass/glass-menu.tsx"
@@ -872,6 +882,11 @@
           "path": "src/components/glass/glass-popup.tsx",
           "type": "registry:component",
           "target": "@components/glass/glass-popup.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-tabs.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-tabs.tsx"
         },
         {
           "path": "src/components/glass/glass.css",
