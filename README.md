@@ -4,7 +4,7 @@ Glass components for React that bend, tint and light up what is behind them, by 
 
 ![The components on fields of colour, and the sign-in screen](docs/preview.jpg)
 
-- **Twenty components:** button, button group, tabs, tab bar, menu, popover, select, input, search, checkbox, switch, slider, stepper, date reel, slide to confirm, card, accordion, dialog, toast and badge.
+- **Twenty-one components:** button, button group, tabs, tab bar, menu, popover, select, input, search, checkbox, radio group, switch, slider, stepper, date reel, slide to confirm, card, accordion, dialog, toast and badge.
 - **They move like a liquid:** the menu melts out of its button, the select's list swells and lets go, and the drop in the tabs stretches as it travels.
 - **One screen:** sign in and sign up, with an emailed code, a passkey or another account.
 - **Made for coding agents too:** a guide with the rules of the look, and a skill.
@@ -19,7 +19,7 @@ You need React 19, Tailwind 4 and shadcn (`npx shadcn@latest init`). Everything:
 npx shadcn@latest add equezado/glassic-free/glassic equezado/glassic-free/agent-skill
 ```
 
-Or one piece, with the files it needs, as `equezado/glassic-free/<name>`: `glass-button` (button, button group and input), `glass-tabs`, `glass-tab-bar`, `glass-menu`, `glass-popover`, `glass-select`, `glass-search`, `glass-checkbox`, `glass-switch`, `glass-slider`, `glass-stepper`, `glass-date-reel`, `glass-slide-to-confirm`, `glass-card`, `glass-accordion`, `glass-dialog`, `glass-toast`, `glass-badge` or `sign-in`. The code lands in your project, and it is yours to change.
+Or one piece, with the files it needs, as `equezado/glassic-free/<name>`: `glass-button` (button, button group and input), `glass-tabs`, `glass-tab-bar`, `glass-menu`, `glass-popover`, `glass-select`, `glass-search`, `glass-checkbox`, `glass-radio-group`, `glass-switch`, `glass-slider`, `glass-stepper`, `glass-date-reel`, `glass-slide-to-confirm`, `glass-card`, `glass-accordion`, `glass-dialog`, `glass-toast`, `glass-badge` or `sign-in`. The code lands in your project, and it is yours to change.
 
 **If you installed it before 26 December 2026:** the bar that was called `GlassTabBar` is now `GlassTabs`, in `glass-tabs.tsx`. `GlassTabBar` is a new component, for the main navigation of an app: give it `pinned`, and it stands at the top of large screens with words beside its icons, and at the bottom of small ones with words under them. Before you install again, rename yours to `GlassTabs`; it takes the same props.
 
