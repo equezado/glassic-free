@@ -47,6 +47,7 @@ import { GlassApp } from '@/components/glass/glass-app'
 | Menu that melts out of its button | `GlassMenu`, `GlassMenuTrigger`, `GlassMenuContent`, `GlassMenuItem`, … | `glass-menu.tsx` |
 | Ask before something serious | `GlassDialog` (`alert`), `GlassDialogContent`, `GlassDialogTitle`, … | `glass-dialog.tsx` |
 | A form or panel over a picture | `GlassCard` | `glass-card.tsx` |
+| One out of two to six, with all of them in sight | `RadioGroup` (`value`, `onValueChange`, `name`, `aria-label`) + `RadioGroupItem` (`value`, `label`, `description`) | `controls/RadioGroup.tsx` |
 | On or off, a tick, an amount | `Switch`, `Checkbox`, `RangeSlider`; colours are plain values, from `useTheme().tones` | `controls/` |
 | Signing in or up | `SignIn`, a whole screen | `../sign-in/sign-in.tsx` |
 
@@ -64,7 +65,7 @@ The tab bar has two layouts, and each has one place. Never mix them.
 - Don't set `layout`: `beside` and `stacked` are for previews and windows that are not the screen.
 - Keep free what it covers: some 90 px at the top of the page on large screens, and 100 px at its end on small ones. Anything else you pin to the bottom of a small screen stands above the bar.
 
-You may have only some of them. Add one with `npx shadcn@latest add equezado/glassic-free/<item>`, where the item is the file's name, or `glass-switch`, `glass-checkbox`, `glass-slider` or `sign-in`. `glassic` is all of it. They share files, so commit first: the command asks before it writes over one you changed.
+You may have only some of them. Add one with `npx shadcn@latest add equezado/glassic-free/<item>`, where the item is the file's name, or `glass-switch`, `glass-checkbox`, `glass-radio-group`, `glass-slider` or `sign-in`. `glassic` is all of it. They share files, so commit first: the command asks before it writes over one you changed.
 
 The comment under the imports of most files shows how it is used. Anything else (table, calendar, tooltip) comes from shadcn and takes this theme's colours by itself.
 

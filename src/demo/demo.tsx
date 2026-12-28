@@ -16,6 +16,7 @@ import { NewRecord } from './examples/badge'
 import { Packing } from './examples/checkbox'
 import { SendAt } from './examples/date-reel'
 import { Remind } from './examples/popover'
+import { Delivery } from './examples/radio-group'
 import { Everything } from './examples/search'
 import { Table } from './examples/select'
 import { Gate } from './examples/slide-to-confirm'
@@ -78,6 +79,7 @@ function Components() {
         <Cell name="Select" ground="--sky" back="--demo-2" front="--dawn-3"><Table /></Cell>
         <Cell name="Search" ground="--demo-1" back="--demo-4" front="--dawn-2" tall><Everything /></Cell>
         <Cell name="Checkbox" ground="--demo-2" back="--sky" front="--demo-3"><Packing /></Cell>
+        <Cell name="Radio group" ground="--dawn-1" back="--demo-1" front="--dawn-2"><Delivery /></Cell>
         <Cell name="Slider" ground="--demo-3" back="--demo-2" front="--sky"><Distance /></Cell>
         <Cell name="Stepper" ground="--dawn-1" back="--demo-2" front="--sky"><Stay /></Cell>
         <Cell name="Date reel" ground="--demo-4" back="--demo-1" front="--demo-3" tall><SendAt /></Cell>

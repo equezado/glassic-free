@@ -26,6 +26,7 @@ const PARTS = [
   ui('glass-select', 'Glass select', 'A select whose list swells out of its button.', 'glass/glass-select.tsx'),
   ui('glass-search', 'Glass search', 'A field that looks in several places at once and grows into its results.', 'glass/glass-search.tsx'),
   ui('glass-checkbox', 'Glass checkbox', 'A checkbox with a cap of glass over its tick.', 'glass/controls/Checkbox.tsx'),
+  ui('glass-radio-group', 'Glass radio group', 'One choice out of a list: caps of glass, with a dot that grows under the chosen one.', 'glass/controls/RadioGroup.tsx'),
   ui('glass-switch', 'Glass switch', 'A switch whose knob turns to clear glass while it is pressed.', 'glass/controls/Switch.tsx'),
   ui('glass-slider', 'Glass slider', 'A slider whose thumb turns to clear glass while it is held.', 'glass/controls/RangeSlider.tsx'),
   ui('glass-stepper', 'Glass stepper', 'A little less, a little more: a number with rolling digits, that runs on while it is held.', 'glass/glass-stepper.tsx'),
@@ -40,7 +41,7 @@ const PARTS = [
 
 const all = (name, description) => block(name, 'Everything', description, ...PARTS.flatMap((p) => p.entries), 'sign-in/sign-in.tsx')
 const ITEMS = [
-  all('glassic', 'All twenty components, the sign-in screen and the guides.'),
+  all('glassic', 'All twenty-one components, the sign-in screen and the guides.'),
   // The kit's first name. Commands copied before the rename still ask for it.
   all('glassy', 'The old name of `glassic`. It installs the same files.'),
   ui('glass-app', 'Base', 'The glass engine, the theme in light and dark, the font and the guide.', 'glass/glass-layer.tsx'),

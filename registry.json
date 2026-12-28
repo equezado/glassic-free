@@ -7,7 +7,7 @@
       "name": "glassic",
       "type": "registry:block",
       "title": "Everything",
-      "description": "All twenty components, the sign-in screen and the guides.",
+      "description": "All twenty-one components, the sign-in screen and the guides.",
       "docs": "Wrap the page in <GlassApp> (components/glass/glass-app.tsx). Read components/glass/GUIDE.md before you change anything, then components/sign-in/GUIDE.md.",
       "categories": [
         "screens"
@@ -29,6 +29,11 @@
           "path": "src/components/glass/controls/Icon.tsx",
           "type": "registry:component",
           "target": "@components/glass/controls/Icon.tsx"
+        },
+        {
+          "path": "src/components/glass/controls/RadioGroup.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/controls/RadioGroup.tsx"
         },
         {
           "path": "src/components/glass/controls/RangeSlider.tsx",
@@ -278,6 +283,11 @@
           "path": "src/components/glass/controls/Icon.tsx",
           "type": "registry:component",
           "target": "@components/glass/controls/Icon.tsx"
+        },
+        {
+          "path": "src/components/glass/controls/RadioGroup.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/controls/RadioGroup.tsx"
         },
         {
           "path": "src/components/glass/controls/RangeSlider.tsx",
@@ -1251,6 +1261,112 @@
           "path": "src/components/glass/controls/Checkbox.tsx",
           "type": "registry:component",
           "target": "@components/glass/controls/Checkbox.tsx"
+        },
+        {
+          "path": "src/components/glass/controls/glass/draw.ts",
+          "type": "registry:component",
+          "target": "@components/glass/controls/glass/draw.ts"
+        },
+        {
+          "path": "src/components/glass/controls/glass/physics.ts",
+          "type": "registry:component",
+          "target": "@components/glass/controls/glass/physics.ts"
+        },
+        {
+          "path": "src/components/glass/controls/glass/runtime.ts",
+          "type": "registry:component",
+          "target": "@components/glass/controls/glass/runtime.ts"
+        },
+        {
+          "path": "src/components/glass/controls/glass/tokens.ts",
+          "type": "registry:component",
+          "target": "@components/glass/controls/glass/tokens.ts"
+        },
+        {
+          "path": "src/components/glass/controls/glass/useGlassCanvas.ts",
+          "type": "registry:component",
+          "target": "@components/glass/controls/glass/useGlassCanvas.ts"
+        },
+        {
+          "path": "src/components/glass/controls/shared.ts",
+          "type": "registry:component",
+          "target": "@components/glass/controls/shared.ts"
+        },
+        {
+          "path": "src/components/glass/engine.ts",
+          "type": "registry:component",
+          "target": "@components/glass/engine.ts"
+        },
+        {
+          "path": "src/components/glass/glass-app.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-app.tsx"
+        },
+        {
+          "path": "src/components/glass/glass.css",
+          "type": "registry:file",
+          "target": "@components/glass/glass.css"
+        },
+        {
+          "path": "src/components/glass/snap.ts",
+          "type": "registry:component",
+          "target": "@components/glass/snap.ts"
+        },
+        {
+          "path": "src/components/glass/theme.ts",
+          "type": "registry:component",
+          "target": "@components/glass/theme.ts"
+        },
+        {
+          "path": "src/components/glass/themes.css",
+          "type": "registry:file",
+          "target": "@components/glass/themes.css"
+        },
+        {
+          "path": "src/components/glass/themes.ts",
+          "type": "registry:component",
+          "target": "@components/glass/themes.ts"
+        },
+        {
+          "path": "src/components/glass/GUIDE.md",
+          "type": "registry:file",
+          "target": "@components/glass/GUIDE.md"
+        },
+        {
+          "path": "src/components/glass/LICENSE",
+          "type": "registry:file",
+          "target": "@components/glass/LICENSE"
+        },
+        {
+          "path": "public/glass-notices.txt",
+          "type": "registry:file",
+          "target": "~/public/glass-notices.txt"
+        }
+      ]
+    },
+    {
+      "name": "glass-radio-group",
+      "type": "registry:ui",
+      "title": "Glass radio group",
+      "description": "One choice out of a list: caps of glass, with a dot that grows under the chosen one.",
+      "docs": "Wrap the page in <GlassApp> (components/glass/glass-app.tsx). Read components/glass/GUIDE.md before you change anything.",
+      "categories": [
+        "glass"
+      ],
+      "dependencies": [
+        "@fontsource-variable/hanken-grotesk@^5.3.1",
+        "@ui-sdk/react@0.1.0-beta.13"
+      ],
+      "files": [
+        {
+          "path": "src/components/glass/controls/Checkbox.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/controls/Checkbox.tsx"
+        },
+        {
+          "path": "src/components/glass/controls/RadioGroup.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/controls/RadioGroup.tsx"
         },
         {
           "path": "src/components/glass/controls/glass/draw.ts",
