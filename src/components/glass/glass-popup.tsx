@@ -139,6 +139,8 @@ const MAX_GROW_PX = 6
 const SETTLE = 0.16
 /** A morphing control lights up as it takes its surface back: this much of a press, at its middle. */
 const SETTLE_GLOW = 0.7
+/** The light of a press brightens what is behind the glass: hardly to be seen on a white page, a glare on a coloured one. So a surface that opens takes this much of it, and dark glass too. */
+const SOFT_GLOW = 0.3
 /** What a morphing popup's light does to the content on it: how much it brightens it (× the light there), and the soft white bloom it leaves around it (px, alpha). */
 const CONTENT_GLOW = { lift: 0.55, bloom: 7, alpha: 0.65 }
 /** Each letter of it: how long it takes (seconds), how long after the one before it starts, how soft it starts (CSS px). */
@@ -758,9 +760,10 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
             x: lerp(lerp(glowAt.x, 0, home), blob?.x ?? 0, wide),
             y: lerp(lerp(glowAt.y - sway.y, 0, home), blob?.y ?? 0, wide),
             r: lerp(lerp(reach, Math.min(reach, a.height * sc * MORPH.closeGlowReach), home), Math.max(reach, 2 * tune.cover * Math.hypot(blob?.hx ?? 0, blob?.hy ?? 0)), wide),
-            amount: Math.max(0, glow.x) * tune.amount * lerp(lightControl ? 1 : 0.3, lightTone ? 1 : 0.3, glowList ? 1 : wide) * (glowList && !carried ? smooth(Math.min(tune.selectLeave, 0.99), 1, t) : 1),
+            amount: Math.max(0, glow.x) * tune.amount * lerp(lightControl ? 1 : SOFT_GLOW, lightTone && glowList ? 1 : SOFT_GLOW, glowList ? 1 : wide) * (glowList && !carried ? smooth(Math.min(tune.selectLeave, 0.99), 1, t) : 1),
             blob: glowWide || glowList ? 1 : 0,
-            spill: tune.halo,
+            // (None around light glass: on a coloured page it is a ring of neon.)
+            spill: lightTone ? 0 : tune.halo,
           }
         : undefined
     // Borders, read here with the rest: after this, a frame only writes.
