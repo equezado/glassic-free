@@ -1,0 +1,33 @@
+/* The stepper and its rolling number. They bring no colours of their own: words take the page's ink,
+   or the glass's when it is light or dark by what lies behind it. */
+@layer theme, base, components.glass, components.screens, utilities;
+
+@layer components.glass{
+  .glass-unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .glass-stepper{position:relative;isolation:isolate;display:inline-flex;align-items:center;height:52px;border-radius:var(--pill,999px);color:var(--on-glass,var(--ink));--on-glass:var(--glass-ink);background:rgb(255 255 255/.6);touch-action:manipulation}
+  .glass-stepper:not([data-glass-ready]){transition:scale .4s cubic-bezier(.3,1.7,.5,1)}
+  .glass-stepper[data-glass-tone=dark]{--on-glass:#fff}
+  .glass-stepper[data-flat]{background:var(--ground);--on-glass:var(--ink)}
+  .glass-stepper>button{display:grid;place-items:center;width:50px;height:100%;padding:0;border:0;border-radius:inherit;background:none;color:inherit;-webkit-touch-callout:none;position:relative;transition:opacity .2s}
+  .glass-stepper>button:disabled{opacity:.3}
+  .glass-stepper>button>svg{transition:scale .35s cubic-bezier(.3,1.9,.5,1)}
+  /* The face of each side: faint on both as the pointer comes to the stepper, plain on the one it is over. */
+  .glass-stepper>button::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;translate:-50% -50%;height:calc(100% - 12px);aspect-ratio:1;border-radius:50%;background:currentColor;opacity:0;scale:.6;transition:opacity .2s,scale .35s cubic-bezier(.3,1.7,.5,1)}
+  @media (hover:hover){
+    .glass-stepper:hover>button:enabled::before{opacity:.07;scale:.92}
+    .glass-stepper>button:enabled:hover::before{opacity:.17;scale:1}
+    .glass-stepper>button:enabled:hover>svg{scale:1.2}
+    .glass-stepper:not([data-glass-ready]):hover{scale:1.04}
+  }
+  .glass-stepper>button:focus-visible{outline-offset:-4px}
+  .glass-stepper>button:enabled:active::before{opacity:.3;scale:.88}
+  .glass-stepper>button:enabled:active>svg{scale:.85}
+  .glass-stepper output{line-height:1.2;min-width:46px;text-align:center;font-weight:600;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .glass-stepper output small{font-size:15px;font-weight:500;margin-left:.3em}
+  .glass-stepper output>span:last-child{display:inline-flex;align-items:baseline}
+  .glass-roll{display:inline-flex;height:1.2em;line-height:1.2;overflow:hidden}
+  .glass-roll-digit{display:block;height:1.2em}
+  .glass-roll-digit>span{display:grid;transition:translate .42s cubic-bezier(.3,1.25,.4,1)}
+  .glass-roll-digit i{font-style:normal;display:block;height:1.2em}
+  @media (prefers-reduced-motion:reduce){.glass-stepper *,.glass-stepper>button::before,.glass-stepper:not([data-glass-ready]){transition:none}}
+}

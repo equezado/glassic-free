@@ -1,13 +1,13 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "glassic",
-  "homepage": "https://www.ericquezado.com/glassy/",
+  "homepage": "https://www.ericquezado.com/glassic/",
   "items": [
     {
       "name": "glassic",
       "type": "registry:block",
       "title": "Everything",
-      "description": "All nineteen components, the sign-in screen and the guides.",
+      "description": "All twenty components, the sign-in screen and the guides.",
       "docs": "Wrap the page in <GlassApp> (components/glass/glass-app.tsx). Read components/glass/GUIDE.md before you change anything, then components/sign-in/GUIDE.md.",
       "categories": [
         "screens"
@@ -159,6 +159,16 @@
           "path": "src/components/glass/glass-slide-to-confirm.tsx",
           "type": "registry:component",
           "target": "@components/glass/glass-slide-to-confirm.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-stepper.css",
+          "type": "registry:file",
+          "target": "@components/glass/glass-stepper.css"
+        },
+        {
+          "path": "src/components/glass/glass-stepper.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-stepper.tsx"
         },
         {
           "path": "src/components/glass/glass-tab-bar.tsx",
@@ -398,6 +408,16 @@
           "path": "src/components/glass/glass-slide-to-confirm.tsx",
           "type": "registry:component",
           "target": "@components/glass/glass-slide-to-confirm.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-stepper.css",
+          "type": "registry:file",
+          "target": "@components/glass/glass-stepper.css"
+        },
+        {
+          "path": "src/components/glass/glass-stepper.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-stepper.tsx"
         },
         {
           "path": "src/components/glass/glass-tab-bar.tsx",
@@ -1479,6 +1499,102 @@
           "path": "src/components/glass/glass-app.tsx",
           "type": "registry:component",
           "target": "@components/glass/glass-app.tsx"
+        },
+        {
+          "path": "src/components/glass/glass.css",
+          "type": "registry:file",
+          "target": "@components/glass/glass.css"
+        },
+        {
+          "path": "src/components/glass/snap.ts",
+          "type": "registry:component",
+          "target": "@components/glass/snap.ts"
+        },
+        {
+          "path": "src/components/glass/theme.ts",
+          "type": "registry:component",
+          "target": "@components/glass/theme.ts"
+        },
+        {
+          "path": "src/components/glass/themes.css",
+          "type": "registry:file",
+          "target": "@components/glass/themes.css"
+        },
+        {
+          "path": "src/components/glass/themes.ts",
+          "type": "registry:component",
+          "target": "@components/glass/themes.ts"
+        },
+        {
+          "path": "src/components/glass/GUIDE.md",
+          "type": "registry:file",
+          "target": "@components/glass/GUIDE.md"
+        },
+        {
+          "path": "src/components/glass/LICENSE",
+          "type": "registry:file",
+          "target": "@components/glass/LICENSE"
+        },
+        {
+          "path": "public/glass-notices.txt",
+          "type": "registry:file",
+          "target": "~/public/glass-notices.txt"
+        }
+      ]
+    },
+    {
+      "name": "glass-stepper",
+      "type": "registry:ui",
+      "title": "Glass stepper",
+      "description": "A little less, a little more: a number with rolling digits, that runs on while it is held.",
+      "docs": "Wrap the page in <GlassApp> (components/glass/glass-app.tsx). Read components/glass/GUIDE.md before you change anything.",
+      "categories": [
+        "glass"
+      ],
+      "dependencies": [
+        "@fontsource-variable/hanken-grotesk@^5.3.1",
+        "@ui-sdk/react@0.1.0-beta.13"
+      ],
+      "files": [
+        {
+          "path": "src/components/glass/dom-snapshot.ts",
+          "type": "registry:component",
+          "target": "@components/glass/dom-snapshot.ts"
+        },
+        {
+          "path": "src/components/glass/engine.ts",
+          "type": "registry:component",
+          "target": "@components/glass/engine.ts"
+        },
+        {
+          "path": "src/components/glass/glass-app.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-app.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-layer.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-layer.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-lens.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-lens.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-stepper.css",
+          "type": "registry:file",
+          "target": "@components/glass/glass-stepper.css"
+        },
+        {
+          "path": "src/components/glass/glass-stepper.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-stepper.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-tabs.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-tabs.tsx"
         },
         {
           "path": "src/components/glass/glass.css",
