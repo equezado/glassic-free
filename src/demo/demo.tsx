@@ -20,6 +20,7 @@ import { Everything } from './examples/search'
 import { Table } from './examples/select'
 import { Gate } from './examples/slide-to-confirm'
 import { Distance } from './examples/slider'
+import { Stay } from './examples/stepper'
 import { Pinned } from './examples/tab-bar'
 import { Archive } from './examples/toast'
 
@@ -78,6 +79,7 @@ function Components() {
         <Cell name="Search" ground="--demo-1" back="--demo-4" front="--dawn-2" tall><Everything /></Cell>
         <Cell name="Checkbox" ground="--demo-2" back="--sky" front="--demo-3"><Packing /></Cell>
         <Cell name="Slider" ground="--demo-3" back="--demo-2" front="--sky"><Distance /></Cell>
+        <Cell name="Stepper" ground="--dawn-1" back="--demo-2" front="--sky"><Stay /></Cell>
         <Cell name="Date reel" ground="--demo-4" back="--demo-1" front="--demo-3" tall><SendAt /></Cell>
         <Cell name="Slide to confirm" ground="--sky" back="--dawn-1" front="--dawn-2"><Gate /></Cell>
         <Cell name="Accordion" ground="--demo-1" back="--demo-3" front="--demo-4" tall><Questions /></Cell>

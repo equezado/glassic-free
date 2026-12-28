@@ -21,6 +21,7 @@ import {
 } from '@ui-sdk/react/menu'
 import { Children, useContext, type ComponentProps, type ReactElement, type ReactNode } from 'react'
 
+import { BUTTON_GLASS } from './glass-button'
 import { GlassCard } from './glass-card'
 import { GlassGroupContext } from './glass-layer'
 import type { GlassTempo } from './engine'
@@ -33,7 +34,7 @@ import { GlassPopupAnchor, GlassPopupContext, GlassPopupSurface, SURFACE_CARD, u
 // where it is (GlassPopup with `opening: 'grow'`, `glass-popup.tsx`; the motion is MENU in `engine.ts`).
 //
 //   <GlassMenu>
-//     <GlassMenuTrigger aria-label="More" className="w-12 px-0"><Ellipsis /></GlassMenuTrigger>
+//     <GlassMenuTrigger aria-label="More" className="w-13 px-0"><Ellipsis /></GlassMenuTrigger>
 //     <GlassMenuContent align="end">
 //       <GlassMenuItem onSelect={save}>Save to library</GlassMenuItem>
 //       <GlassMenuCheckboxItem value="pinned" checked={pinned} onCheckedChange={setPinned}>Pinned</GlassMenuCheckboxItem>
@@ -97,7 +98,7 @@ const SURFACE = 'min-w-44 rounded-3xl p-1.5 text-[15px] text-neutral-900 outline
 const icon = { 'aria-hidden': true, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
 export function GlassMenu({ children, tempo, ...options }: GlassMenuProps) {
-  const popup = useGlassPopup({ opening: 'grow', tempo })
+  const popup = useGlassPopup({ opening: 'grow', control: BUTTON_GLASS, tempo })
   return (
     <Menu {...options}>
       <GlassPopupContext.Provider value={popup}>
@@ -108,7 +109,8 @@ export function GlassMenu({ children, tempo, ...options }: GlassMenuProps) {
 }
 
 /**
- * The button whose glass becomes the menu. Round it for a single icon (`className="w-12 px-0"`, with an `aria-label`).
+ * The button whose glass becomes the menu. Shut, it is a GlassButton: the same class, size, words and glass, so
+ * give an icon the size it has in one. Round it for a single icon (`className="w-13 px-0"`, with an `aria-label`).
  * With `asChild`, an item of a GlassButtonGroup inside the GlassMenu: the group's glass is the one that grows.
  */
 export function GlassMenuTrigger({ children, asChild = false, className = '', ...rest }: GlassMenuTriggerProps) {
@@ -116,8 +118,9 @@ export function GlassMenuTrigger({ children, asChild = false, className = '', ..
   if (asChild || !popup) return <MenuTrigger render={Children.only(children) as ReactElement} {...rest} />
   return (
     <MenuTrigger
+      type="button"
       data-glass-host=""
-      className={`inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-white/60 px-5 text-[15px] font-medium whitespace-nowrap text-neutral-900 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900 [&_svg]:size-4 [&_svg]:shrink-0 ${className}`}
+      className={`glass-button shrink-0 ${className}`}
       {...rest}
     >
       {popup && <GlassPopupAnchor popup={popup} />}

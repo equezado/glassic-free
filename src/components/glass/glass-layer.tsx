@@ -191,6 +191,8 @@ export type GlassLayerProps = {
   disabled?: boolean
   /** Swell on hover and grow when pressed (default). `false` keeps the glass still under the pointer. */
   swell?: boolean
+  /** Glass that swells but is no single button (a stepper, pressed again and again): a press lights it as softly as a surface. */
+  surface?: boolean
   /**
    * Change it (a counter) and the glass answers once: it swells as if hovered and pressed for a
    * moment. Meanwhile the host has `--glass-bend`, for content that
@@ -232,8 +234,20 @@ export const pictureOf = new WeakMap<Element, { canvas: HTMLCanvasElement; x: nu
 /** The colour an `adaptive` host shows on average, its tint included. */
 export const averageOf = new WeakMap<Element, Rgb>()
 /** Adaptive glass turns dark under this brightness and light over that one; in between it stays as it is. */
-const TONE = { dark: 0.46, light: 0.62, every: 140 }
+export const TONE = { dark: 0.46, light: 0.62, every: 140 }
 let swatch: CanvasRenderingContext2D | null = null
+/** What lies behind a glass, on average, and the tone that asks for: read from its picture of the page (device px), `was` the tone it has now. */
+export function toneBehind(picture: HTMLCanvasElement, x: number, y: number, width: number, height: number, was: 'light' | 'dark' | null): { mean: Rgb; tone: 'light' | 'dark' } | null {
+  swatch ??= Object.assign(document.createElement('canvas'), { width: 16, height: 4 }).getContext('2d', { willReadFrequently: true })
+  if (!swatch) return null
+  swatch.drawImage(picture, x, y, width, height, 0, 0, 16, 4)
+  const d = swatch.getImageData(0, 0, 16, 4).data
+  const mean: Rgb = [0, 0, 0]
+  for (let i = 0; i < d.length; i += 4) for (let c = 0; c < 3; c++) mean[c] += d[i + c] / 255 / 64
+  const bright = 0.2126 * mean[0] + 0.7152 * mean[1] + 0.0722 * mean[2]
+  const tone = was === null ? (bright > (TONE.dark + TONE.light) / 2 ? 'light' : 'dark') : bright < TONE.dark ? 'dark' : bright > TONE.light ? 'light' : was
+  return { mean, tone }
+}
 /**
  * Lights the glass layer of this host once, at its centre, with no press behind it: for glass
  * that has landed by itself (an item that has opened). A button takes the light of a press, a
@@ -535,6 +549,7 @@ export function GlassLayer({
   trigger,
   disabled = false,
   swell = true,
+  surface: asSurface = false,
   pulse,
   pulseHold,
   pull = true,
@@ -714,7 +729,7 @@ export function GlassLayer({
       visible: false,
       // What this glass is, for the light of a press (see GLOW in engine.ts): one that swells is a
       // button and takes the flash of a press; one that holds still (a card) is a surface.
-      button: swell,
+      button: swell && !asSurface,
       // A button is pulled after the pointer that holds it (PULL); glass that holds still (a card) is not.
       pull: pull && swell,
       grow: 1,
@@ -1183,14 +1198,9 @@ export function GlassLayer({
                     if (now - toneAt < TONE.every) toneTimer = window.setTimeout(() => { view.repaint = true; page.stale = true; engine.wake() }, TONE.every)
                     else {
                       toneAt = now
-                      swatch ??= Object.assign(document.createElement('canvas'), { width: 16, height: 4 }).getContext('2d', { willReadFrequently: true })
-                      if (swatch) {
-                        swatch.drawImage(target, at.a * padX, at.d * padTop, at.a * w, at.d * h, 0, 0, 16, 4)
-                        const d = swatch.getImageData(0, 0, 16, 4).data
-                        const mean: Rgb = [0, 0, 0]
-                        for (let i = 0; i < d.length; i += 4) for (let c = 0; c < 3; c++) mean[c] += d[i + c] / 255 / 64
-                        const bright = 0.2126 * mean[0] + 0.7152 * mean[1] + 0.0722 * mean[2]
-                        const next = tone === null ? (bright > (TONE.dark + TONE.light) / 2 ? 'light' : 'dark') : bright < TONE.dark ? 'dark' : bright > TONE.light ? 'light' : tone
+                      const behind = toneBehind(target, at.a * padX, at.d * padTop, at.a * w, at.d * h, tone)
+                      if (behind) {
+                        const { mean, tone: next } = behind
                         // (With the tint of the tone it is about to take, not the one it is leaving.)
                           const to = engine.resolveColor(glassTheme.tint ? glassTheme.tint : next === 'light' ? '#ffffff' : (tuneRef.current.optics?.dark?.tintColor ?? '#000000'))
                         averageOf.set(host, mixRgb(mean, [to[0], to[1], to[2]], clamp(glassTheme.tint ? glassTheme.cover : next === 'dark' ? (tuneRef.current.optics?.dark?.tint ?? tuneRef.current.tint) : tuneRef.current.tint)))
@@ -1384,7 +1394,7 @@ export function GlassLayer({
       nodRef.current = null
       unlit()
     }
-  }, [material, backdrop, live, roomX, roomY, fixedWidth, except, trigger, disabled, swell, pull, adaptive])
+  }, [material, backdrop, live, roomX, roomY, fixedWidth, except, trigger, disabled, swell, asSurface, pull, adaptive])
 
   return (
     <>

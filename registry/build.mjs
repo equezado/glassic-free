@@ -28,6 +28,7 @@ const PARTS = [
   ui('glass-checkbox', 'Glass checkbox', 'A checkbox with a cap of glass over its tick.', 'glass/controls/Checkbox.tsx'),
   ui('glass-switch', 'Glass switch', 'A switch whose knob turns to clear glass while it is pressed.', 'glass/controls/Switch.tsx'),
   ui('glass-slider', 'Glass slider', 'A slider whose thumb turns to clear glass while it is held.', 'glass/controls/RangeSlider.tsx'),
+  ui('glass-stepper', 'Glass stepper', 'A little less, a little more: a number with rolling digits, that runs on while it is held.', 'glass/glass-stepper.tsx'),
   ui('glass-date-reel', 'Glass date reel', 'Wheels to choose a day, a time or both.', 'glass/glass-date-reel.tsx'),
   ui('glass-slide-to-confirm', 'Glass slide to confirm', 'A track to slide a thumb of glass along, for one serious action.', 'glass/glass-slide-to-confirm.tsx'),
   ui('glass-card', 'Glass card', 'A panel of frosted glass for a form over a picture.', 'glass/glass-card.tsx'),
@@ -39,7 +40,7 @@ const PARTS = [
 
 const all = (name, description) => block(name, 'Everything', description, ...PARTS.flatMap((p) => p.entries), 'sign-in/sign-in.tsx')
 const ITEMS = [
-  all('glassic', 'All nineteen components, the sign-in screen and the guides.'),
+  all('glassic', 'All twenty components, the sign-in screen and the guides.'),
   // The kit's first name. Commands copied before the rename still ask for it.
   all('glassy', 'The old name of `glassic`. It installs the same files.'),
   ui('glass-app', 'Base', 'The glass engine, the theme in light and dark, the font and the guide.', 'glass/glass-layer.tsx'),
@@ -95,7 +96,7 @@ items.push({
   files: ['.claude', '.agents'].map((d) => file('registry/SKILL.md', `~/${d}/skills/glassic/SKILL.md`, 'registry:file')),
 })
 
-const out = `${JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'glassic', homepage: 'https://www.ericquezado.com/glassy/', items }, null, 2)}\n`
+const out = `${JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'glassic', homepage: 'https://www.ericquezado.com/glassic/', items }, null, 2)}\n`
 const at = join(ROOT, 'registry.json')
 if (process.argv.includes('--check')) {
   if (!existsSync(at) || readFileSync(at, 'utf8') !== out) {

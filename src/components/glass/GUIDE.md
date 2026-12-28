@@ -41,6 +41,7 @@ import { GlassApp } from '@/components/glass/glass-app'
 | Questions and answers, or things that open one at a time | `GlassAccordion` (`variant="tiles"`, or pills), `GlassAccordionItem`, … | `glass-accordion.tsx` |
 | Say what has just happened | `GlassToaster` once near the root, then `toast('…')` from anywhere | `glass-toast.tsx` |
 | "New" on the corner of a card | `GlassBadge` | `glass-badge.tsx` |
+| A small number: guests, nights, degrees | `GlassStepper` (`label`, `value`, `min`, `max`, `onValueChange`; `flat` on a solid ground, `tint={0.52}` over a photograph), `RollingNumber` for digits alone | `glass-stepper.tsx` |
 | Choose a day or a time | `GlassDateReel` (`mode`) | `glass-date-reel.tsx` |
 | A serious action, done often | `GlassSlideToConfirm` (`onConfirm`) | `glass-slide-to-confirm.tsx` |
 | Menu that melts out of its button | `GlassMenu`, `GlassMenuTrigger`, `GlassMenuContent`, `GlassMenuItem`, … | `glass-menu.tsx` |
