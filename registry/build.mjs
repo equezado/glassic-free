@@ -21,7 +21,7 @@ const PARTS = [
   ui('glass-button', 'Glass button, button group and input', 'Buttons, a group of buttons in one body of glass, and a text field.', 'glass/glass-button.tsx'),
   ui('glass-tabs', 'Glass tabs', 'A small choice, with a drop of glass that stretches as it travels.', 'glass/glass-tabs.tsx'),
   ui('glass-tab-bar', 'Glass tab bar', 'The main navigation of an app: pinned to the top of large screens with words beside icons, to the bottom of small ones with words under icons.', 'glass/glass-tab-bar.tsx'),
-  ui('glass-menu', 'Glass menu', 'A menu that melts out of its button and gathers back into it.', 'glass/glass-menu.tsx'),
+  ui('glass-menu', 'Glass menu', 'A menu that melts out of its button and gathers back into it, or swells out of it on a neck of glass.', 'glass/glass-menu.tsx'),
   ui('glass-popover', 'Glass popover', 'A button that unfolds into a small panel, right where it stands.', 'glass/glass-popover.tsx'),
   ui('glass-select', 'Glass select', 'A select whose list swells out of its button.', 'glass/glass-select.tsx'),
   ui('glass-search', 'Glass search', 'A field that looks in several places at once and grows into its results.', 'glass/glass-search.tsx'),
