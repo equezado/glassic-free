@@ -1,0 +1,55 @@
+/* The text field. It brings no colours but red: words take the glass's ink inside it, and the page's outside. */
+@layer theme, base, components.glass, components.screens, utilities;
+
+@layer components.glass{
+  .glass-input{--wrong:#b93517;--one:52px;display:flex;align-items:center;gap:10px;height:52px;padding:0 20px;border-radius:var(--pill,999px);cursor:text}
+  .glass-input[data-glass-tone=dark]{--wrong:#ffab95}
+  .glass-input>svg{flex:none}
+  .glass-input input{flex:1;height:100%;min-height:0;background:none;margin:0;padding:0;border-radius:0;color:inherit;outline:none;-webkit-appearance:none;appearance:none;text-overflow:ellipsis}
+  .glass-input input::placeholder{color:inherit;opacity:.78}
+  .glass-input input::-webkit-search-cancel-button{display:none}
+  .glass-input input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  .glass-input input::-webkit-inner-spin-button{display:none}
+  /* A browser that fills it in paints a flat box over the glass: held off for good. */
+  .glass-input input:is(:autofill,:-webkit-autofill){-webkit-text-fill-color:var(--on-glass);caret-color:var(--on-glass);transition:background-color 1s 9999999s}
+  /* The glass draws its own edge. This is for where there is none. */
+  .glass-input:not([data-glass-ready]):has(input:focus){outline:2px solid var(--focus);outline-offset:3px}
+  .glass-input[data-invalid]:not([data-glass-ready]){box-shadow:inset 0 0 0 2px var(--wrong)}
+  [data-disabled]>.glass-input,[data-disabled]>.glass-input input{cursor:default}
+  .glass-input-end{flex:none;white-space:nowrap;opacity:.78;user-select:none;-webkit-user-select:none}
+
+  .glass-input button{position:relative;display:grid;place-items:center;flex:none;padding:0;border:0;border-radius:99px;background:none;color:inherit;outline-offset:-4px}
+  .glass-input button:focus-visible{outline:2px solid currentColor}
+  .glass-input button>svg{transition:scale .35s cubic-bezier(.3,1.9,.5,1)}
+  .glass-input button:active>svg{scale:.8;transition-duration:.08s}
+  /* It comes with the first letter. The line through it is drawn while the password shows: a press takes that back. */
+  .glass-input-eye{width:44px;height:44px;margin-right:-12px;transition:opacity .15s}
+  .glass-input-eye>svg{transition:scale .35s cubic-bezier(.3,1.7,.5,1)}
+  .glass-input:not([data-typed])>.glass-input-eye{opacity:0}
+  .glass-input:not([data-typed])>.glass-input-eye>svg{scale:.5}
+  .glass-input-slash{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .25s ease-out}
+  /* Where no line is drawn, its round end would still leave a dot. */
+  .glass-input-eye[aria-pressed=false] .glass-input-slash{stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .25s ease-out,opacity 0s .22s}
+
+  /* The text gives way as the drop parts from the glass. A drop is as tall as one line, and stands a quarter of that away. */
+  .glass-input-room{flex:none;width:0;margin-left:-10px;transition:width .3s cubic-bezier(.2,.8,.2,1)}
+  [data-clears]>.glass-input-room{width:calc(var(--one)*1.25 - 8px)}
+  .glass-input>.glass-input-clear{position:absolute;top:0;right:0;width:var(--one);height:var(--one)}
+  .glass-input-clear>svg{opacity:0;scale:.4;filter:blur(6px);transition:opacity .15s,scale .15s,filter .15s}
+  [data-clears]>.glass-input-clear>svg{opacity:1;scale:1;filter:none;transition:opacity .3s .12s,scale .35s .12s cubic-bezier(.3,1.7,.5,1),filter .3s .12s}
+  [data-clears]>.glass-input-clear:active>svg{scale:.8;transition:scale .08s}
+
+  .glass-field{display:grid;grid-template-columns:minmax(0,1fr);max-width:100%;text-align:left}
+  .glass-field>label{justify-self:start;padding:0 0 8px 20px;font-weight:600}
+  .glass-field-about{padding:8px 20px 0;font-size:15px;line-height:1.4}
+  .glass-field[data-disabled]>*{opacity:.55}
+  /* What is wrong takes the page's ink, which reads on any ground. Only its mark is red. */
+  .glass-field-wrong{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;font-size:15px;line-height:20px;font-weight:600;transition:grid-template-rows .28s cubic-bezier(.2,.8,.2,1),opacity .15s,visibility 0s .28s}
+  .glass-field-wrong[data-open]{grid-template-rows:1fr;visibility:visible;opacity:1;transition:grid-template-rows .28s cubic-bezier(.2,.8,.2,1),opacity .25s .06s}
+  .glass-field-wrong>div{display:flex;gap:8px;overflow:hidden;padding-inline:20px}
+  .glass-field-wrong>div>*{margin-top:8px}
+  .glass-field-wrong svg{flex:none;color:var(--error-line,#b93517);--on-wrong:var(--ground,#fff)}
+
+  @media (forced-colors:active){.glass-input{border:1px solid}.glass-input:has(input:focus){outline:2px solid Highlight}}
+  @media (prefers-reduced-motion:reduce){.glass-field *,.glass-field-wrong[data-open],.glass-input-clear>svg,[data-clears]>.glass-input-clear>svg{transition:none}}
+}

@@ -32,7 +32,7 @@ import { GlassApp } from '@/components/glass/glass-app'
 | --- | --- | --- |
 | Button | `GlassButton` (`solid`, `icon`) | `glass-button.tsx` |
 | Two or more buttons in one body | `GlassButtonGroup` + `GlassButtonGroupItem` | `glass-button.tsx` |
-| Text field over a picture | `GlassInput` (`icon`, and what an `input` takes) | `glass-button.tsx` |
+| Text field | `GlassInput` (`label`, `description`, `error`, `icon`, `end`, `clearable`): it shakes and shows what is wrong under itself, so add no error line of your own | `glass-input.tsx` |
 | The main navigation of an app: 2 to 5 places with icons | `GlassTabBar` (`pinned`, `options`, `value`, `onValueChange`): on top on large screens, at the bottom on small ones, see below | `glass-tab-bar.tsx` |
 | A choice of 2 to 5 inside a page | `GlassTabs` (`options`, `value`, `onValueChange`) | `glass-tabs.tsx` |
 | Choose one of 5 to 15 | `GlassSelect` (`label`, `options`, `value`, `onValueChange`) | `glass-select.tsx` |
