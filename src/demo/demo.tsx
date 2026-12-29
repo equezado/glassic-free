@@ -1,9 +1,9 @@
-import { Add01Icon, Archive02Icon, Copy01Icon, MoreHorizontalIcon, PinIcon, Search01Icon, Share08Icon } from '@hugeicons/core-free-icons'
+import { Add01Icon, Archive02Icon, Copy01Icon, MoreHorizontalIcon, PinIcon, Share08Icon } from '@hugeicons/core-free-icons'
 import { useEffect, useState, type ReactNode } from 'react'
 
 import { Switch } from '../components/glass/controls/Switch'
 import { GlassApp } from '../components/glass/glass-app'
-import { GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassInput } from '../components/glass/glass-button'
+import { GlassButton, GlassButtonGroup, GlassButtonGroupItem } from '../components/glass/glass-button'
 import { GlassCard } from '../components/glass/glass-card'
 import { GlassDialog, GlassDialogClose, GlassDialogContent, GlassDialogDescription, GlassDialogFooter, GlassDialogTitle } from '../components/glass/glass-dialog'
 import { GlassMenu, GlassMenuCheckboxItem, GlassMenuContent, GlassMenuItem, GlassMenuTrigger } from '../components/glass/glass-menu'
@@ -15,6 +15,7 @@ import { Questions } from './examples/accordion'
 import { NewRecord } from './examples/badge'
 import { Packing } from './examples/checkbox'
 import { SendAt } from './examples/date-reel'
+import { Account } from './examples/input'
 import { Remind } from './examples/popover'
 import { Delivery } from './examples/radio-group'
 import { Everything } from './examples/search'
@@ -53,13 +54,15 @@ function Components() {
     <main className="demo">
       <header className="demo-head"><h1>Glassic</h1><a href="#sign-in">See the sign-in screen</a></header>
       <div className="demo-cells">
-        <Cell name="Button, button group and input" ground="--sky" back="--demo-4" front="--dawn-3" wide>
+        <Cell name="Button and button group" ground="--sky" back="--demo-4" front="--dawn-3" wide>
           <GlassButton solid icon={<Icon of={Add01Icon} />}>New note</GlassButton>
           <GlassButtonGroup aria-label="This note">
             <GlassButtonGroupItem icon={<Icon of={Share08Icon} />}>Share</GlassButtonGroupItem>
             <GlassButtonGroupItem icon={<Icon of={Copy01Icon} />}>Copy</GlassButtonGroupItem>
           </GlassButtonGroup>
-          <GlassInput icon={<Icon of={Search01Icon} />} type="search" placeholder="Search notes" aria-label="Search notes" />
+        </Cell>
+        <Cell name="Input" ground="--demo-3" back="--dawn-1" front="--dawn-2" wide>
+          <Account />
         </Cell>
         <Cell name="Tabs" ground="--demo-1" back="--dawn-1" front="--dawn-2">
           <GlassTabs aria-label="Range" options={DAYS} value={range} onValueChange={setRange} />

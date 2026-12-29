@@ -126,6 +126,16 @@
           "target": "@components/glass/glass-gather.ts"
         },
         {
+          "path": "src/components/glass/glass-input.css",
+          "type": "registry:file",
+          "target": "@components/glass/glass-input.css"
+        },
+        {
+          "path": "src/components/glass/glass-input.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-input.tsx"
+        },
+        {
           "path": "src/components/glass/glass-layer.tsx",
           "type": "registry:component",
           "target": "@components/glass/glass-layer.tsx"
@@ -380,6 +390,16 @@
           "target": "@components/glass/glass-gather.ts"
         },
         {
+          "path": "src/components/glass/glass-input.css",
+          "type": "registry:file",
+          "target": "@components/glass/glass-input.css"
+        },
+        {
+          "path": "src/components/glass/glass-input.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-input.tsx"
+        },
+        {
           "path": "src/components/glass/glass-layer.tsx",
           "type": "registry:component",
           "target": "@components/glass/glass-layer.tsx"
@@ -589,8 +609,8 @@
     {
       "name": "glass-button",
       "type": "registry:ui",
-      "title": "Glass button, button group and input",
-      "description": "Buttons, a group of buttons in one body of glass, and a text field.",
+      "title": "Glass button and group",
+      "description": "Buttons, and a group of buttons in one body of glass.",
       "docs": "Wrap the page in <GlassApp> (components/glass/glass-app.tsx). Read components/glass/GUIDE.md before you change anything.",
       "categories": [
         "glass"
@@ -619,6 +639,102 @@
           "path": "src/components/glass/glass-button.tsx",
           "type": "registry:component",
           "target": "@components/glass/glass-button.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-layer.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-layer.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-lens.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-lens.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-tabs.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-tabs.tsx"
+        },
+        {
+          "path": "src/components/glass/glass.css",
+          "type": "registry:file",
+          "target": "@components/glass/glass.css"
+        },
+        {
+          "path": "src/components/glass/snap.ts",
+          "type": "registry:component",
+          "target": "@components/glass/snap.ts"
+        },
+        {
+          "path": "src/components/glass/theme.ts",
+          "type": "registry:component",
+          "target": "@components/glass/theme.ts"
+        },
+        {
+          "path": "src/components/glass/themes.css",
+          "type": "registry:file",
+          "target": "@components/glass/themes.css"
+        },
+        {
+          "path": "src/components/glass/themes.ts",
+          "type": "registry:component",
+          "target": "@components/glass/themes.ts"
+        },
+        {
+          "path": "src/components/glass/GUIDE.md",
+          "type": "registry:file",
+          "target": "@components/glass/GUIDE.md"
+        },
+        {
+          "path": "src/components/glass/LICENSE",
+          "type": "registry:file",
+          "target": "@components/glass/LICENSE"
+        },
+        {
+          "path": "public/glass-notices.txt",
+          "type": "registry:file",
+          "target": "~/public/glass-notices.txt"
+        }
+      ]
+    },
+    {
+      "name": "glass-input",
+      "type": "registry:ui",
+      "title": "Glass input",
+      "description": "A text field with a label, a clear button that parts from it as a drop, and a shake with the reason under it when something is wrong.",
+      "docs": "Wrap the page in <GlassApp> (components/glass/glass-app.tsx). Read components/glass/GUIDE.md before you change anything.",
+      "categories": [
+        "glass"
+      ],
+      "dependencies": [
+        "@fontsource-variable/hanken-grotesk@^5.3.1",
+        "@ui-sdk/react@0.1.0-beta.13"
+      ],
+      "files": [
+        {
+          "path": "src/components/glass/dom-snapshot.ts",
+          "type": "registry:component",
+          "target": "@components/glass/dom-snapshot.ts"
+        },
+        {
+          "path": "src/components/glass/engine.ts",
+          "type": "registry:component",
+          "target": "@components/glass/engine.ts"
+        },
+        {
+          "path": "src/components/glass/glass-app.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-app.tsx"
+        },
+        {
+          "path": "src/components/glass/glass-input.css",
+          "type": "registry:file",
+          "target": "@components/glass/glass-input.css"
+        },
+        {
+          "path": "src/components/glass/glass-input.tsx",
+          "type": "registry:component",
+          "target": "@components/glass/glass-input.tsx"
         },
         {
           "path": "src/components/glass/glass-layer.tsx",

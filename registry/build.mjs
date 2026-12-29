@@ -18,7 +18,8 @@ const FINISH = 'Wrap the page in <GlassApp> (components/glass/glass-app.tsx). Re
 const ui = (name, title, description, ...entries) => ({ name, type: 'registry:ui', title, description, entries, guides: [], docs: `${FINISH}.`, categories: ['glass'] })
 const block = (name, title, description, ...entries) => ({ name, type: 'registry:block', title, description, entries, guides: ['sign-in/GUIDE.md'], docs: `${FINISH}, then components/sign-in/GUIDE.md.`, categories: ['screens'] })
 const PARTS = [
-  ui('glass-button', 'Glass button, button group and input', 'Buttons, a group of buttons in one body of glass, and a text field.', 'glass/glass-button.tsx'),
+  ui('glass-button', 'Glass button and group', 'Buttons, and a group of buttons in one body of glass.', 'glass/glass-button.tsx'),
+  ui('glass-input', 'Glass input', 'A text field with a label, a clear button that parts from it as a drop, and a shake with the reason under it when something is wrong.', 'glass/glass-input.tsx'),
   ui('glass-tabs', 'Glass tabs', 'A small choice, with a drop of glass that stretches as it travels.', 'glass/glass-tabs.tsx'),
   ui('glass-tab-bar', 'Glass tab bar', 'The main navigation of an app: pinned to the top of large screens with words beside icons, to the bottom of small ones with words under icons.', 'glass/glass-tab-bar.tsx'),
   ui('glass-menu', 'Glass menu', 'A menu that melts out of its button and gathers back into it.', 'glass/glass-menu.tsx'),

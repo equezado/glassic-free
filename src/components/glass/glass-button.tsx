@@ -1,13 +1,13 @@
 'use client'
 
 import { Toolbar, ToolbarButton } from '@ui-sdk/react/toolbar'
-import { useContext, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react'
+import { useContext, type ButtonHTMLAttributes, type ReactNode } from 'react'
 
 import { GlassGroupContext, GlassLayer, GlassSwap } from './glass-layer'
 import { BAR_OPTICS } from './glass-tabs'
 import './glass.css'
 
-// GlassButton, GlassButtonGroup and GlassInput: the kit's plain controls. One material with the
+// GlassButton and GlassButtonGroup: the kit's plain controls. One material with the
 // tab bar (BAR_OPTICS), and light or dark with what is behind them. `solid` is glass filled with
 // ink: the one main action of a screen. The group is a toolbar (one tab stop, arrow keys move in
 // it) in a single body of glass; it is UI SDK's.
@@ -43,15 +43,5 @@ export function GlassButtonGroupItem({ icon, children, className = '', ...rest }
       {icon && <GlassSwap>{icon}</GlassSwap>}
       <GlassSwap>{children}</GlassSwap>
     </ToolbarButton>
-  )
-}
-
-export function GlassInput({ icon, className = '', ...rest }: { icon?: ReactNode } & InputHTMLAttributes<HTMLInputElement>) {
-  return (
-    <label data-glass-host="" className={`glass-input ${className}`}>
-      <GlassLayer swell={false} pull={false} adaptive tint={0.42} blur={4} optics={BAR_OPTICS} />
-      {icon}
-      <input {...rest} />
-    </label>
   )
 }

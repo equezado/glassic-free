@@ -16,5 +16,8 @@
 .demo-tall{height:400px;align-content:start;padding-top:44px}
 .demo-wide{grid-column:1/-1}
 .demo-plain{height:auto;padding:28px;background:var(--field)}
+.demo-form{position:relative;display:grid;gap:16px;width:min(100%,360px)}
+.demo-form .glass-button{justify-self:start}
+.demo-stage:has(.demo-form){height:480px;align-content:start;padding-top:40px}
 .demo-round{width:52px;height:52px;padding:0}
 @media(max-width:760px){.demo-cells{grid-template-columns:minmax(0,1fr)}.demo-stage{padding:16px}}
