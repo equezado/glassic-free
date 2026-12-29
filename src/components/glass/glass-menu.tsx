@@ -19,7 +19,7 @@ import {
   type MenuProps,
   type MenuSubProps,
 } from '@ui-sdk/react/menu'
-import { Children, useContext, type ComponentProps, type ReactElement, type ReactNode } from 'react'
+import { Children, createContext, useContext, useLayoutEffect, useRef, type ComponentProps, type ReactElement, type ReactNode } from 'react'
 
 import { BUTTON_GLASS } from './glass-button'
 import { GlassCard } from './glass-card'
@@ -61,6 +61,12 @@ import { GlassPopupAnchor, GlassPopupContext, GlassPopupSurface, SURFACE_CARD, u
 //     <GlassMenuContent align="end">…</GlassMenuContent>
 //   </GlassMenu>
 //
+// `opening="neck"`: the button stays, and the menu swells out of it, holding on by a neck of glass
+// that thins and snaps; the items come in one after another, and closing plays it backwards
+// (GlassPopup with `opening: 'stretch'`, the motion of GlassSelect). Everything else is the same.
+//
+//   <GlassMenu opening="neck">…</GlassMenu>
+//
 // `side` and `align` on the content say where the menu lies; the glass finds its own way there.
 // Groups with a label, checkbox and radio items, shortcuts and submenus are parts of it.
 // UI SDK owns the behaviour (keyboard, typeahead, focus, submenus, the top layer, positioning,
@@ -68,6 +74,11 @@ import { GlassPopupAnchor, GlassPopupContext, GlassPopupSurface, SURFACE_CARD, u
 // Without WebGL2 it is a plain frosted list.
 
 export type GlassMenuProps = MenuProps & {
+  /**
+   * How it opens. `grow` (default): the button itself grows into the menu, and is gone while it is open.
+   * `neck`: the button stays, and the menu swells out of it on a neck of glass that thins and snaps.
+   */
+  opening?: 'grow' | 'neck'
   /** `quick`: it opens in 250 ms and shuts in 200 (Emil Kowalski's timings for a list that opens), the same motion played faster. Default: the page's tempo (`setGlassTempo`), else `default`, the time it was made with. */
   tempo?: GlassTempo
 }
@@ -97,13 +108,19 @@ const SURFACE = 'min-w-44 rounded-3xl p-1.5 text-[15px] text-neutral-900 outline
 
 const icon = { 'aria-hidden': true, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
-export function GlassMenu({ children, tempo, ...options }: GlassMenuProps) {
-  const popup = useGlassPopup({ opening: 'grow', control: BUTTON_GLASS, tempo })
+/** Whether this menu opens on a neck. */
+const NeckContext = createContext(false)
+
+export function GlassMenu({ children, opening = 'grow', tempo, ...options }: GlassMenuProps) {
+  const neck = opening === 'neck'
+  const popup = useGlassPopup({ opening: neck ? 'stretch' : 'grow', control: BUTTON_GLASS, tempo })
   return (
     <Menu {...options}>
-      <GlassPopupContext.Provider value={popup}>
-        <GlassGroupContext.Provider value={<GlassPopupAnchor popup={popup} />}>{children}</GlassGroupContext.Provider>
-      </GlassPopupContext.Provider>
+      <NeckContext.Provider value={neck}>
+        <GlassPopupContext.Provider value={popup}>
+          <GlassGroupContext.Provider value={<GlassPopupAnchor popup={popup} />}>{children}</GlassGroupContext.Provider>
+        </GlassPopupContext.Provider>
+      </NeckContext.Provider>
     </Menu>
   )
 }
@@ -130,18 +147,36 @@ export function GlassMenuTrigger({ children, asChild = false, className = '', ..
   )
 }
 
-/** The menu. `side` (default `bottom`) and `align` (default `start`) say where it lies against its button; it flips when there is no room. */
-export function GlassMenuContent({ children, className = '', side = 'bottom', align = 'start', sideOffset = 8, ...rest }: GlassMenuContentProps) {
-  const popup = useContext(GlassPopupContext)
+/** The menu's rows. On a neck they come in one after another, so each is told its place in the queue (`--glass-i`), whatever group it is in. */
+function MenuRows({ children }: { children?: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const neck = useContext(NeckContext)
+  useLayoutEffect(() => {
+    if (neck) ref.current?.querySelectorAll<HTMLElement>('[role=menuitem],[data-glass-item]').forEach((row, i) => row.style.setProperty('--glass-i', String(i)))
+  })
   return (
-    <MenuContent data-glass-popup="" data-glass-skip="" side={side} align={align} sideOffset={sideOffset} className={`group/glass ${SURFACE} ${className}`} {...rest}>
+    <div ref={ref} data-glass-list="" className="flex flex-col">
+      {children}
+    </div>
+  )
+}
+
+/**
+ * The menu. `side` (default `bottom`) and `align` (default `start`) say where it lies against its button; it flips
+ * when there is no room. On a neck it lies below or above its button only (`left` and `right` count as `bottom`),
+ * centred on it and 12px away unless you say otherwise.
+ */
+export function GlassMenuContent({ children, className = '', side = 'bottom', align, sideOffset, ...rest }: GlassMenuContentProps) {
+  const popup = useContext(GlassPopupContext)
+  const neck = useContext(NeckContext)
+  const place = neck && side !== 'top' ? 'bottom' : side
+  return (
+    <MenuContent data-glass-popup="" data-glass-skip="" side={place} align={align ?? (neck ? 'center' : 'start')} sideOffset={sideOffset ?? (neck ? 12 : 8)} className={`group/glass ${SURFACE} ${className}`} {...rest}>
       {popup && <GlassPopupSurface popup={popup} />}
       {/* A submenu inside is a surface of its own, not this menu's. */}
       <GlassPopupContext.Provider value={null}>
         <GlassGroupContext.Provider value={null}>
-          <div data-glass-list="" className="flex flex-col">
-            {children}
-          </div>
+          <MenuRows>{children}</MenuRows>
         </GlassGroupContext.Provider>
       </GlassPopupContext.Provider>
     </MenuContent>
@@ -191,7 +226,8 @@ export function GlassMenuGroup({ className = '', ...rest }: { className?: string
 
 /** The quiet heading of a group. */
 export function GlassMenuLabel({ className = '', ...rest }: { className?: string } & Omit<ComponentProps<typeof MenuGroupLabel>, 'className' | 'render'>) {
-  return <MenuGroupLabel className={`px-3.5 pt-2 pb-1 text-xs font-medium opacity-55 select-none ${className}`} {...rest} />
+  const queued = useContext(NeckContext) ? { 'data-glass-item': '' } : null
+  return <MenuGroupLabel {...queued} className={`px-3.5 pt-2 pb-1 text-xs font-medium opacity-55 [--glass-base:.55] select-none ${className}`} {...rest} />
 }
 
 /** The keys of an item's shortcut, at its end: `⌘S`. */
@@ -201,7 +237,8 @@ export function GlassMenuShortcut({ className = '', ...rest }: { className?: str
 
 /** A hairline between items. */
 export function GlassMenuSeparator({ className = '' }: { className?: string }) {
-  return <MenuSeparator className={`mx-3.5 my-1 h-px shrink-0 bg-current/15 ${className}`} />
+  const queued = useContext(NeckContext) ? { 'data-glass-item': '' } : null
+  return <MenuSeparator {...queued} className={`mx-3.5 my-1 h-px shrink-0 bg-current/15 ${className}`} />
 }
 
 /** A submenu: a GlassMenuSubTrigger and a GlassMenuSubContent, inside a menu's content. */

@@ -974,7 +974,7 @@
       "name": "glass-menu",
       "type": "registry:ui",
       "title": "Glass menu",
-      "description": "A menu that melts out of its button and gathers back into it.",
+      "description": "A menu that melts out of its button and gathers back into it, or swells out of it on a neck of glass.",
       "docs": "Wrap the page in <GlassApp> (components/glass/glass-app.tsx). Read components/glass/GUIDE.md before you change anything.",
       "categories": [
         "glass"
